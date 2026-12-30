@@ -7,13 +7,13 @@ cd "$root"
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first." >&2; exit 1; }
 version=$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')
 work=$(mktemp -d)
-trap 'git worktree remove --force "$work/tree" 2>/dev/null || true; rm -rf "$work"' EXIT
+trap 'cd "$root"; git worktree remove --force "$work/tree" 2>/dev/null || true; rm -rf "$work"' EXIT
 git fetch -q origin '+refs/heads/directory:refs/remotes/origin/directory' 2>/dev/null || true
 if git rev-parse -q --verify origin/directory >/dev/null; then
   git worktree add -q --detach "$work/tree" origin/directory
 else
   git worktree add -q --detach "$work/tree" main
-  git -C "$work/tree" checkout -q --orphan directory-build
+  git -C "$work/tree" checkout -q --orphan "directory-build-$$"
 fi
 cd "$work/tree"
 git rm -rfq --ignore-unmatch . >/dev/null
