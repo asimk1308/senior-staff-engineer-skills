@@ -1,0 +1,10 @@
+{
+  "name": "backend-agent-skills",
+  "version": "1.0.0",
+  "description": "Agent skills for backend engineers: PR review, design docs, design review, merge checks, performance tuning, story splitting and code simplification. Java, Spring Boot, MySQL and multi-tenant aware.",
+  "author": { "name": "Asim", "url": "https://github.com/asimk1308" },
+  "homepage": "https://github.com/asimk1308/backend-agent-skills",
+  "repository": "https://github.com/asimk1308/backend-agent-skills",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "code-review", "system-design", "java", "spring-boot", "microservices", "multi-tenant", "performance", "backend"]
+}

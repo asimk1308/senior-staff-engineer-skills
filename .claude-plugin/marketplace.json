@@ -1,0 +1,12 @@
+{
+  "name": "asimk1308-skills",
+  "description": "Agent skills for backend engineers, from design to deploy.",
+  "owner": { "name": "Asim", "url": "https://github.com/asimk1308" },
+  "plugins": [
+    {
+      "name": "backend-agent-skills",
+      "source": "./",
+      "description": "PR review, design docs, design review, merge checks, performance tuning, story splitting and code simplification for backend engineers."
+    }
+  ]
+}
