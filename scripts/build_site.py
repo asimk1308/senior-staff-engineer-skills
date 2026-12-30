@@ -66,6 +66,8 @@ def faq(items):
 
 
 PLUGIN = f"/plugin marketplace add {SLUG}\n/plugin install asimkhan@asimk1308-skills"
+COPILOT = f"copilot plugin marketplace add {SLUG}\ncopilot plugin install asimkhan@asimk1308-skills"
+CODEX = f"codex plugin marketplace add {SLUG}\ncodex plugin add asimkhan@asimk1308-skills"
 
 
 def install(name=None):
@@ -73,7 +75,11 @@ def install(name=None):
     return f"""<h2>Install {'it' if name else 'them'}</h2>
 <p>In Claude Code, install all ten as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:{name or 'pr-review'}</code>:</p>
 <pre><code>{PLUGIN}</code></pre>
-<p>For Codex, Cursor, GitHub Copilot, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills keep their short names:</p>
+<p>In GitHub Copilot, install the same plugin. VS Code shows the same names and finds plugins you install with the Copilot CLI:</p>
+<pre><code>{COPILOT}</code></pre>
+<p>In Codex:</p>
+<pre><code>{CODEX}</code></pre>
+<p>For Cursor, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills keep their short names:</p>
 <pre><code>npx skills add {SLUG}{pick}</code></pre>
 <p>Pick one way to install, or every skill shows up twice.</p>"""
 
@@ -109,6 +115,10 @@ def build():
 <p class="lead">{esc(h['answer'])}</p>
 <p>Claude Code:</p>
 <pre><code>{PLUGIN}</code></pre>
+<p>GitHub Copilot:</p>
+<pre><code>{COPILOT}</code></pre>
+<p>Codex:</p>
+<pre><code>{CODEX}</code></pre>
 <p>Other agents:</p>
 <pre><code>npx skills add {SLUG}</code></pre>
 <h2>The ten skills</h2>
@@ -131,7 +141,7 @@ def build():
     urls = [""] + [f"skills/{n}/" for n in skills]
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{SITE['updated']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    files["llms.txt"] = (f"# Software Engineering Skills\n\n> {h['answer']}\n\nInstall in Claude Code: `/plugin marketplace add {SLUG}`, then `/plugin install asimkhan@asimk1308-skills`\nInstall in other agents: `npx skills add {SLUG}`\nSource: {REPO}\n\n## Skills\n\n"
+    files["llms.txt"] = (f"# Software Engineering Skills\n\n> {h['answer']}\n\nInstall in Claude Code: `/plugin marketplace add {SLUG}`, then `/plugin install asimkhan@asimk1308-skills`\nInstall in GitHub Copilot: `copilot plugin marketplace add {SLUG}`, then `copilot plugin install asimkhan@asimk1308-skills`\nInstall in Codex: `codex plugin marketplace add {SLUG}`, then `codex plugin add asimkhan@asimk1308-skills`\nInstall in other agents: `npx skills add {SLUG}`\nSource: {REPO}\n\n## Skills\n\n"
                          + "".join(f"- [{n}]({BASE}skills/{n}/): {s['short']}\n" for n, s in skills.items()))
     return files
 
