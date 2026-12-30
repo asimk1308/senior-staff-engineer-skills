@@ -3,6 +3,7 @@ name: simplify-code
 description: "Simplifies recently written code without changing what it does: removes duplication, dead code, needless complexity and wasted work, plus tests and comments that protect nothing. Works in any programming language, follows its idioms and version, and runs the tests after. Use after coding and before a PR, or when the user says simplify, clean up, tidy, refactor, reduce duplication, or that AI-written code is too much. Not for finding bugs or reviewing a PR (pr-review)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

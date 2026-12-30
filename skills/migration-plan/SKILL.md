@@ -3,6 +3,7 @@ name: migration-plan
 description: "Plans a large technical migration in small, reversible steps: replacing a database, framework, service, API, library, cloud or legacy system, or splitting a monolith, without stopping delivery. Gives the order, proof for each step, rollback and the point of no return. Use whenever the user wants to migrate, modernise, replace, upgrade, deprecate or rewrite something many teams or services depend on. Not for checking one schema change before release (merge-check) or splitting one ticket (story-splitter)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

@@ -3,6 +3,7 @@ name: incident-postmortem
 description: "Turns incident notes, chat logs, alerts and timelines into a short blameless postmortem with a checked timeline, contributing causes and a few actions that would really prevent a repeat. Use whenever the user mentions an outage, incident, sev1, postmortem, post-incident review, RCA document or lessons learned, or shares an incident channel or timeline. Also reviews an existing postmortem. Not for finding the bug itself (debug-root-cause)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.2.0"
 ---
