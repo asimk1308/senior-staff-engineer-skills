@@ -14,7 +14,9 @@ Each skill works out your language, framework and database from the code, then c
 
 ## Quick start
 
-**Claude Code:** install the plugin. Skills show up under my name, for example `/asimkhan:pr-review`.
+Install the plugin if your agent supports it. That is what gives you the `asimkhan:` names, and it is easier to update.
+
+**Claude Code:** skills show up as `/asimkhan:pr-review`, `/asimkhan:merge-check` and so on.
 
 ```text
 /plugin marketplace add asimk1308/senior-staff-engineer-skills
@@ -35,7 +37,7 @@ codex plugin marketplace add asimk1308/senior-staff-engineer-skills
 codex plugin add asimkhan@asimk1308-skills
 ```
 
-**Cursor, Gemini CLI and other agents:** use the `skills` CLI. Skills carry the same prefix, for example `asimkhan-pr-review`.
+**Cursor, Gemini CLI and other agents:** use the `skills` CLI. Skills show up with a hyphen, for example `asimkhan-pr-review`.
 
 ```bash
 npx skills add asimk1308/senior-staff-engineer-skills
@@ -88,7 +90,7 @@ A retry after a timeout sends the invoice twice.
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Plugin skills carry my name as a prefix, for example `/asimkhan:pr-review`, so they never clash with other skills. With `npx skills` the prefix is part of the name: `asimkhan-pr-review`. Pick one way to install, or every skill shows up twice.
+Restart Claude Code, then type `/asimkhan` to see all ten.
 
 ### GitHub Copilot plugin
 
@@ -101,20 +103,20 @@ copilot plugin install asimkhan@asimk1308-skills
 
 VS Code without the CLI: run **Chat: Install Plugin From Source** from the Command Palette and enter `https://github.com/asimk1308/senior-staff-engineer-skills`.
 
-### Any agent
+### Codex plugin
+
+```bash
+codex plugin marketplace add asimk1308/senior-staff-engineer-skills
+codex plugin add asimkhan@asimk1308-skills
+```
+
+### Cursor, Gemini CLI and other agents
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) finds your agent and copies the files.
 
 ```bash
 npx skills add asimk1308/senior-staff-engineer-skills --list                        # see what's inside
 npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review    # install one
-```
-
-### Codex plugin
-
-```bash
-codex plugin marketplace add asimk1308/senior-staff-engineer-skills
-codex plugin add asimkhan@asimk1308-skills
 ```
 
 ### Manual
@@ -130,6 +132,23 @@ For other agents, copy the folder into the skills directory your agent reads.
 ### Claude app
 
 Zip one skill folder from `npx/` and upload it as a custom skill in the app's settings.
+
+### Skill names
+
+| Installed with | Name you see |
+|---|---|
+| Plugin | `asimkhan:pr-review` |
+| `npx skills` or a manual copy | `asimkhan-pr-review` |
+
+A plugin adds its own name and a colon in front of each skill. `npx skills` only copies files, and the [skill format](https://agentskills.io/specification) doesn't allow a colon in a name, so those copies use a hyphen. Some Copilot and Codex screens list plugin skills by their short name, `pr-review`.
+
+Pick one way to install, or every skill shows up twice.
+
+### Switch from npx to the plugin
+
+1. Run `npx skills remove` and pick the old copies. Add `-g` if you installed them globally.
+2. If you have the old `asim-khan` plugin, run `/plugin uninstall asim-khan@asimk1308-skills`, then `/plugin marketplace update asimk1308-skills`.
+3. Install the plugin as shown above and restart your agent.
 
 ## How the skills work together
 
@@ -176,7 +195,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
 
-**Can I use them for code review only?** Yes. Install one skill with `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Can I use them for code review only?** Yes. The plugin installs all ten, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 
