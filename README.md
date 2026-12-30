@@ -24,7 +24,7 @@ Then ask your agent in plain words:
 Review this branch against main
 ```
 
-The right skill loads by itself. See [Install](#install) for Claude Code plugins and manual setup.
+The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for Claude Code plugins and manual setup.
 
 ## Skills
 
