@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: "Principal-level review of a design doc, HLD, LLD, RFC, ADR or architecture idea, a teammate's or the user's own draft. Finds what is missing, risky or over-engineered and gives a verdict with the questions that matter most. Use whenever a design is shared and the user asks what's wrong with it, whether it will scale, or for a second opinion, even without the word review. Not for PRs (pr-review) or for writing a new design (design-doc)."
+description: "Principal-level review of a design doc, HLD, LLD, RFC, ADR or architecture idea, a teammate's or the user's own draft. Finds what is missing, risky or over-engineered and gives a verdict with the questions that matter most. Use whenever a design is shared and the user asks what's wrong with it, whether it will scale, or for a second opinion, even without the word review. Not for PRs (pr-review) or for writing a new design (system-design)."
 license: MIT
 metadata:
   author: asimk1308

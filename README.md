@@ -1,21 +1,21 @@
-# Backend Agent Skills
+# Senior & Staff Engineer Skills for Claude Code, Codex and Cursor
 
-**Agent skills for backend engineers, from first design to safe deploy.** They work with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`, and with **any programming language**.
+**Agent skills for senior, staff and principal software engineers, from system design to code review to safe deploy.** They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
-[![Validate skills](https://github.com/asimk1308/backend-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/backend-agent-skills/actions/workflows/validate.yml)
+[![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1.svg)](https://agentskills.io/specification)
 
-![Backend Agent Skills: split, design, review, simplify, merge and tune](assets/social-preview.png)
+![Senior and Staff Engineer Skills: design, plan, build, review, ship and run](assets/social-preview.png)
 
-Most coding agents write code well and judge it badly. They praise weak designs, pad reviews with style comments and call a risky migration safe. These skills make the agent work like a senior backend engineer: show proof, name the risk, propose the smallest fix, and say "I don't know" when it doesn't.
+Most coding agents write code well and judge it badly. They praise weak designs, pad reviews with style comments and call a risky migration safe. These skills make the agent work like a senior or staff engineer: show proof, name the risk, propose the smallest fix, and say "I don't know" when it doesn't.
 
 Each skill works out your language, framework and database from the code, then checks for that stack's own traps: Python, TypeScript, Go, Java, C#, Ruby, Rust or anything else your agent can read. They also know what breaks services in every language, such as retries, locks, connection pools, risky migrations and tenants that can see each other's data.
 
 ## Quick start
 
 ```bash
-npx skills add asimk1308/backend-agent-skills
+npx skills add asimk1308/senior-staff-engineer-skills
 ```
 
 Then ask your agent in plain words:
@@ -30,14 +30,16 @@ The right skill loads by itself. See [Install](#install) for Claude Code plugins
 
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
-| Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
-| Design | [design-doc](skills/design-doc/SKILL.md) | Writes a 1 to 2 page design doc, RFC or ADR with two real options | "Kafka or polling for this?" |
+| Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
+| Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
+| Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
 | Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
 | Ship | [merge-check](skills/merge-check/SKILL.md) | Go or no-go on migrations, rollback, config and security exposure | "Is this safe to deploy?" |
+| Run | [debug-root-cause](skills/debug-root-cause/SKILL.md) | Reproduces a bug, proves the cause, then fixes it | "Why does this fail only in prod?" |
 | Run | [performance-tuning](skills/performance-tuning/SKILL.md) | Finds the bottleneck and proves the smallest fix | "Why is this endpoint slow?" |
-| Share | [linkedin-posts](skills/linkedin-posts/SKILL.md) | Turns engineering work into a LinkedIn post in your own voice | "Give me something to post" |
+| Learn | [incident-postmortem](skills/incident-postmortem/SKILL.md) | Turns incident notes into a short blameless postmortem | "Write the postmortem for this outage" |
 
 ## Example
 
@@ -61,25 +63,25 @@ A retry after a timeout sends the invoice twice.
 The [`skills` CLI](https://github.com/vercel-labs/skills) finds your agent and copies the files.
 
 ```bash
-npx skills add asimk1308/backend-agent-skills --list               # see what's inside
-npx skills add asimk1308/backend-agent-skills --skill pr-review    # install one
+npx skills add asimk1308/senior-staff-engineer-skills --list               # see what's inside
+npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # install one
 ```
 
 ### Claude Code plugin
 
 ```text
-/plugin marketplace add asimk1308/backend-agent-skills
-/plugin install backend-agent-skills@asimk1308-skills
+/plugin marketplace add asimk1308/senior-staff-engineer-skills
+/plugin install senior-staff-engineer-skills@asimk1308-skills
 ```
 
-Plugin skills carry a prefix, for example `/backend-agent-skills:pr-review`.
+Plugin skills carry a prefix, for example `/senior-staff-engineer-skills:pr-review`.
 
 ### Manual
 
 ```bash
-git clone https://github.com/asimk1308/backend-agent-skills.git
+git clone https://github.com/asimk1308/senior-staff-engineer-skills.git
 mkdir -p ~/.claude/skills
-cp -r backend-agent-skills/skills/pr-review ~/.claude/skills/
+cp -r senior-staff-engineer-skills/skills/pr-review ~/.claude/skills/
 ```
 
 For other agents, copy the folder into the skills directory your agent reads.
@@ -92,13 +94,18 @@ Zip one skill folder and upload it as a custom skill in the app's settings.
 
 ```mermaid
 flowchart LR
-  A[design-doc] --> B[design-review]
-  B --> C[story-splitter]
-  C --> D[Write code]
-  D --> E[simplify-code]
-  E --> F[pr-review]
-  F --> G[merge-check]
-  G --> H[performance-tuning]
+  A[system-design] --> B[design-review]
+  B --> C[migration-plan]
+  B --> D[story-splitter]
+  C --> D
+  D --> E[Write code]
+  E --> F[simplify-code]
+  F --> G[pr-review]
+  G --> H[merge-check]
+  H --> I[Running in production]
+  I --> J[debug-root-cause]
+  I --> K[performance-tuning]
+  J --> L[incident-postmortem]
 ```
 
 Each one also works alone. They hand over to each other, so `pr-review` leaves release safety to `merge-check` instead of half doing it.
@@ -112,6 +119,14 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 - **Few tokens.** Each skill is one short file with no scripts to run.
 
 ## FAQ
+
+**What are the best Claude Code skills for senior engineers?** The ones that help with judgment, since the agent already writes code well. Start with `pr-review` and `system-design`, then add `merge-check` before you deploy.
+
+**What makes these staff engineer skills?** They cover work that goes beyond one pull request: choosing a design, planning a migration, deciding if a release is safe, and learning from an outage.
+
+**Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
+
+**Can I use them for code review only?** Yes. Install one skill with `npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 

@@ -1,6 +1,6 @@
 ---
 name: performance-tuning
-description: "Finds why something is slow or can't take the load, and gives the smallest fix with proof. Works with any language, runtime and database. Covers APIs and services, slow queries, connection pools, caches, queues, memory, concurrency, batch jobs and multi-tenant load, plus web page speed. Use when the user mentions slow, latency, p99, timeout, high CPU or memory, slow query, N+1, pool exhausted, a job that takes hours, a load test, scaling or a performance review, or shares a trace, query plan, profile, thread dump or metrics. Not for general PR review (pr-review)."
+description: "Finds why something is slow or can't take the load, and gives the smallest fix with proof. Works with any language, runtime and database. Covers APIs and services, slow queries, connection pools, caches, queues, memory, concurrency, batch jobs and multi-tenant load, plus web page speed. Use when the user mentions slow, latency, p99, timeout, high CPU or memory, slow query, N+1, pool exhausted, a job that takes hours, a load test, scaling or a performance review, or shares a trace, query plan, profile, thread dump or metrics. Not for wrong results or errors (debug-root-cause) or general PR review (pr-review)."
 license: MIT
 metadata:
   author: asimk1308
@@ -99,7 +99,7 @@ Short, plain sentences, about 600 words at most. Leave out empty lines.
 
 **With no measurements at all,** don't write a full report. Give the suspects in order, what each would look like if true, and the one or two quickest measurements that tell them apart. If nothing records the time per step, offer log lines that do (query, remote call, write, per tenant). Beyond that, offer code only for a change that is safe and worth making whatever the cause.
 
-Before shipping an index, config or pool change, use merge-check. For a redesign, design-doc.
+Before shipping an index, config or pool change, use merge-check. For a redesign, system-design.
 
 ---
 Method adapted from performance-optimization in claude-skills, Copyright (c) 2026 RampStack Co., MIT License. Also draws on Brendan Gregg's performance methodology.

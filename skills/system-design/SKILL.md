@@ -1,10 +1,10 @@
 ---
-name: design-doc
-description: "Turns a rough problem, ticket or idea into a 1 to 2 page design doc with numbers, two real options, the trade-off and the decision. Use whenever the user wants to design or architect a feature or system, choose between approaches (\"should we use Kafka or polling?\"), or write an HLD, LLD, RFC, tech spec or ADR. Not for reviewing an existing design (design-review) or cutting agreed work into sub-tasks (story-splitter)."
+name: system-design
+description: "Turns a rough problem, ticket or idea into a 1 to 2 page system design doc with numbers, two real options, the trade-off and the decision. Use whenever the user wants to design or architect a feature or system, choose between approaches (\"should we use Kafka or polling?\"), or write an HLD, LLD, RFC, tech spec or ADR. Not for reviewing an existing design (design-review) or cutting agreed work into sub-tasks (story-splitter)."
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
 # Design doc
@@ -93,4 +93,4 @@ Fix what fails before showing it:
 - Is the riskiest assumption visible near the top, not buried?
 - Is it over 800 words? Cut the risks and details a reviewer wouldn't argue about, and never the riskiest assumption.
 
-End with the one thing most worth validating before coding. If the design is agreed and the user wants the work broken down, that is story-splitter. For a second opinion, design-review.
+End with the one thing most worth validating before coding. If the design is agreed and the user wants the work broken down, that is story-splitter. For a second opinion, design-review. If the design replaces something already in use, migration-plan.
