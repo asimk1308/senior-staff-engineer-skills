@@ -21,7 +21,21 @@ Each skill works out your language, framework and database from the code, then c
 /plugin install asimkhan@asimk1308-skills
 ```
 
-**Cursor, GitHub Copilot, Gemini CLI and other agents:** use the `skills` CLI. Skills keep their short names, for example `pr-review`.
+**GitHub Copilot:** install the same plugin. VS Code shows the same names and finds plugins you install with the Copilot CLI.
+
+```bash
+copilot plugin marketplace add asimk1308/senior-staff-engineer-skills
+copilot plugin install asimkhan@asimk1308-skills
+```
+
+**Codex:** install the same plugin.
+
+```bash
+codex plugin marketplace add asimk1308/senior-staff-engineer-skills
+codex plugin add asimkhan@asimk1308-skills
+```
+
+**Cursor, Gemini CLI and other agents:** use the `skills` CLI. Skills keep their short names, for example `pr-review`.
 
 ```bash
 npx skills add asimk1308/senior-staff-engineer-skills
@@ -33,7 +47,7 @@ Then ask your agent in plain words:
 Review this branch against main
 ```
 
-The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for Codex, single skills and manual setup.
+The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for VS Code, single skills and manual setup.
 
 ## Skills
 
@@ -75,6 +89,17 @@ A retry after a timeout sends the invoice twice.
 ```
 
 Plugin skills carry my name as a prefix, for example `/asimkhan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names. Pick one way to install, or every skill shows up twice.
+
+### GitHub Copilot plugin
+
+Copilot CLI:
+
+```bash
+copilot plugin marketplace add asimk1308/senior-staff-engineer-skills
+copilot plugin install asimkhan@asimk1308-skills
+```
+
+VS Code without the CLI: run **Chat: Install Plugin From Source** from the Command Palette and enter `https://github.com/asimk1308/senior-staff-engineer-skills`.
 
 ### Any agent
 
