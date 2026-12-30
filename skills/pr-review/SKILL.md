@@ -1,10 +1,10 @@
 ---
 name: pr-review
-description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for an independent second review. For release safety, use merge-check."
+description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for a second full read. For release safety, use merge-check."
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.2.0"
+  version: "2.3.1"
 ---
 
 # Code review
@@ -21,13 +21,13 @@ metadata:
 - Read the file list and sizes first. Skip generated, vendored and binary files. In lock files, look only at the version changes.
 - Read the diff once, riskiest files first: code that sends, writes, migrates, authorises or runs concurrently. Then other code, then tests. Fetch big diffs file by file.
 - Outside the diff, search for the symbol and read only the lines around it. Open a whole file only if that isn't enough. Never re-read what you have.
-- Work in one read. No subagents and no progress commentary, unless asked for "deep".
+- Work in one read. No progress commentary. Only "deep" adds a second read.
 - If you must stop early, list the files you didn't read.
 
 ## 1. Set up
-1. Review the scope the user names and don't widen it. If none is named, use the current branch against its base, then uncommitted changes. Get the diff against the PR's target branch (`git diff <base>...HEAD`, host read tools, or pasted). Confirm it isn't empty and note the head SHA. If an earlier SHA was reviewed, read only what is new.
+1. Review the scope the user names and don't widen it. If none is named, use the current branch against its base, then uncommitted changes. Get the diff against the PR's target branch (only what this branch added since it split off, from version control, the host's read tools, or pasted). Confirm it isn't empty and note the head SHA. If an earlier SHA was reviewed, read only what is new.
 2. Get the requirement before judging the diff, since many bugs only show against it: the ticket if there is one, otherwise the PR description or commits. If there is none, say so and carry on.
-3. Read only the rules files and ADRs that cover the changed paths (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `.github/copilot-instructions.md`). They beat this skill. Don't reopen a decision settled there or in the ticket, such as deliberate duplication, unless the diff shows a new problem with it.
+3. Read only the rules files and ADRs that cover the changed paths (instructions for coding agents, the contributing guide, coding standards). They beat this skill. Don't reopen a decision settled there or in the ticket, such as deliberate duplication, unless the diff shows a new problem with it.
 4. Work out the language, framework, database and their versions from the changed files and the build or lock files. Judge the code by that stack's own idioms, not another language's.
 
 Skip with one line if the PR is merged, declined or a draft and nobody asked for it anyway, or if it holds only generated files or typos. Never skip dependency bumps.
@@ -73,7 +73,7 @@ Then try to disprove each MUST FIX and HIGH in one batch. Settle each with a fac
 
 AI reviewers often call correct code wrong. For each finding, quote the requirement or name the input that proves it. "This could cause problems" is not a finding. Never claim a test ran if it didn't.
 
-**Deep only:** give one fresh subagent the requirement and the riskiest files' diff, not your findings, and ask for its own MUST FIX and HIGH list. Settle every difference with a fact as above. A second look at the same findings can't show what you missed.
+**Deep only:** read the riskiest files again from the start, in a different order, as if nobody had reviewed them. Don't look at your findings. Write a new MUST FIX and HIGH list, then settle every difference with a fact as above. Rereading the first list can't show what you missed.
 
 ## 4. Grade
 - 🔴 **MUST FIX:** proven bug with real impact, security hole, data loss, duplicate or lost work, broken contract, unsafe deploy.
