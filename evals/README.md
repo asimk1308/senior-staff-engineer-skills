@@ -23,11 +23,11 @@ python3 evals/run.py --skill pr-review  # every case for one skill
 python3 evals/run.py --runs 3           # all cases, three times each
 ```
 
-Each case takes 4 calls: an answer and a grading for each side. So one run of all 13 cases is 52 calls, and `--runs 3` is 156. Answers and scores are saved in `evals/results/`.
+Each case takes 4 calls: an answer and a grading for each side. So one run of all 15 cases is 60 calls, and `--runs 3` is 180. Answers and scores are saved in `evals/results/`.
 
 ## Read the results fairly
 
-- Most skills have a single case. Thirteen small cases are a check, not a benchmark. Results change between runs, so use `--runs 3` or more.
+- Most skills have a single case. Fifteen small cases are a check, not a benchmark. Results change between runs, so use `--runs 3` or more.
 - The grader is a model and can be wrong. Read the saved answers before you quote a number.
 - The cases were written by the author of the skills. New cases from other people are very welcome.
 - If a skill doesn't beat plain Claude, that is a result too. Publish it.

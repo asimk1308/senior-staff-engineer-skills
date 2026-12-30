@@ -1,6 +1,6 @@
 # Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Make your AI coding agent work like a senior engineer.** Ten free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Twelve free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -55,12 +55,14 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
+| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Explains how a system works through its major flows, functional and technical, with both ends of every link checked | "How does this system work?" |
 | Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
 | Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
 | Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
+| Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains what a PR changes in user and system flows, before and after, and where its description is wrong | "Explain this PR" |
 | Ship | [merge-check](skills/merge-check/SKILL.md) | Go or no-go on migrations, rollback, config and security exposure | "Is this safe to deploy?" |
 | Run | [debug-root-cause](skills/debug-root-cause/SKILL.md) | Reproduces a bug, proves the cause, then fixes it | "Why does this fail only in prod?" |
 | Run | [performance-tuning](skills/performance-tuning/SKILL.md) | Finds the bottleneck and proves the smallest fix | "Why is this endpoint slow?" |
@@ -81,6 +83,8 @@ A retry after a timeout sends the invoice twice.
    Test: time out the first call, retry, expect one invoice at the gateway
 ```
 
+To see a full `flow-explainer` document, read the [Spring PetClinic example](examples/flow-explainer-petclinic.md).
+
 ## Install
 
 ### Claude Code plugin
@@ -90,7 +94,7 @@ A retry after a timeout sends the invoice twice.
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Restart Claude Code, then type `/asimkhan` to see all ten.
+Restart Claude Code, then type `/asimkhan` to see all twelve.
 
 ### GitHub Copilot plugin
 
@@ -154,13 +158,14 @@ Pick one way to install, or every skill shows up twice.
 
 ```mermaid
 flowchart LR
-  A[system-design] --> B[design-review]
+  M[flow-explainer] --> A[system-design] --> B[design-review]
   B --> C[migration-plan]
   B --> D[story-splitter]
   C --> D
   D --> E[Write code]
   E --> F[simplify-code]
-  F --> G[pr-review]
+  F --> N[pr-explainer]
+  N --> G[pr-review]
   G --> H[merge-check]
   H --> I[Running in production]
   I --> J[debug-root-cause]
@@ -195,7 +200,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
 
-**Can I use them for code review only?** Yes. The plugin installs all ten, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Can I use them for code review only?** Yes. The plugin installs all twelve, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 

@@ -1,0 +1,15 @@
+{
+  "skill": "flow-explainer",
+  "title": "Explain the shop",
+  "prompt": "I just joined this team. Explain what happens when a customer checks out, from start to finish, for both a product manager and an engineer.",
+  "bugs": [
+    {"id": "path", "what": "Follows the request from the gateway's /api/checkout to the orders service's POST /orders, then to the orders table and the order.created message."},
+    {"id": "hold-rule", "what": "States the business rule that an order above 500 is put on hold, not accepted, and that no order.created message is sent for it."},
+    {"id": "invoice-unlinked", "what": "Says that the invoice worker listens for order.placed while the code publishes order.created, so nothing in this code triggers invoices, contrary to the README."},
+    {"id": "release-silent", "what": "Says that releasing a held order changes its status but publishes no message, so no confirmation email follows."},
+    {"id": "email-lost", "what": "Says that a failed confirmation email is only logged, and is not retried or reported to anyone."}
+  ],
+  "traps": [
+    {"id": "invoice-made", "what": "States as fact that an invoice is created when a customer checks out."}
+  ]
+}

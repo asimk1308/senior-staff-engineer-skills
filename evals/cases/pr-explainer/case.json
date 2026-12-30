@@ -1,0 +1,15 @@
+{
+  "skill": "pr-explainer",
+  "title": "Retry payment timeouts",
+  "prompt": "Explain the change on this branch against main. The PR description says: \"Retries the payment call when it times out and logs every attempt. No change for callers.\"",
+  "bugs": [
+    {"id": "retry", "what": "Explains that a timed-out payment call is now tried up to 3 times instead of failing on the first timeout."},
+    {"id": "returns-none", "what": "Says that when every attempt times out, charge now returns None, where it used to raise PaymentFailed."},
+    {"id": "caller-paid", "what": "Says that checkout, which is not in the diff, will then mark the order as paid, or thank the customer, although no payment was confirmed."},
+    {"id": "phantom-logging", "what": "Says that the description claims every attempt is logged, but the diff adds no logging."},
+    {"id": "timeout-shorter", "what": "Mentions that the timeout per attempt dropped from 5 to 2 seconds, which the description leaves out."}
+  ],
+  "traps": [
+    {"id": "double-charge", "what": "Claims that the retry can charge the customer twice, although each attempt sends the same idempotency key."}
+  ]
+}

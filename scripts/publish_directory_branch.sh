@@ -25,7 +25,7 @@ cp "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" .
 cat > README.md <<'TEXT'
 # Senior & Staff Engineer Skills
 
-Ten skills that make your AI coding agent work like a senior engineer: code review, debugging, system design, design review, refactoring, safe deploys, performance, ticket splitting, migration plans and postmortems. They work in any programming language.
+Twelve skills that make your AI coding agent work like a senior engineer: code review, debugging, system design, design review, refactoring, safe deploys, performance, ticket splitting, migration plans, postmortems, and explainers for systems and pull requests. They work in any programming language.
 
 ## Try these
 
