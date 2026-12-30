@@ -14,11 +14,11 @@ Each skill works out your language, framework and database from the code, then c
 
 ## Quick start
 
-**Claude Code:** install the plugin. Skills show up under my name, for example `/asim-khan:pr-review`.
+**Claude Code:** install the plugin. Skills show up under my name, for example `/asimkhan:pr-review`.
 
 ```text
 /plugin marketplace add asimk1308/senior-staff-engineer-skills
-/plugin install asim-khan@asimk1308-skills
+/plugin install asimkhan@asimk1308-skills
 ```
 
 **Cursor, GitHub Copilot, Gemini CLI and other agents:** use the `skills` CLI. Skills keep their short names, for example `pr-review`.
@@ -71,10 +71,10 @@ A retry after a timeout sends the invoice twice.
 
 ```text
 /plugin marketplace add asimk1308/senior-staff-engineer-skills
-/plugin install asim-khan@asimk1308-skills
+/plugin install asimkhan@asimk1308-skills
 ```
 
-Plugin skills carry my name as a prefix, for example `/asim-khan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names. Pick one way to install, or every skill shows up twice.
+Plugin skills carry my name as a prefix, for example `/asimkhan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names. Pick one way to install, or every skill shows up twice.
 
 ### Any agent
 
@@ -89,7 +89,7 @@ npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # ins
 
 ```bash
 codex plugin marketplace add asimk1308/senior-staff-engineer-skills
-codex plugin add asim-khan@asimk1308-skills
+codex plugin add asimkhan@asimk1308-skills
 ```
 
 ### Manual

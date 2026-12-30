@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0 - 2026-12-30
+- The plugin is now called asimkhan, so skills run as `/asimkhan:pr-review`. If you installed it as asim-khan, uninstall that and run `/plugin install asimkhan@asimk1308-skills`. Skill names are unchanged.
+- README and website show the Claude Code plugin install first.
+
 ## 2.3.1 - 2026-12-30
 - Skills describe steps in plain words instead of naming commands and agent files, to meet the Claude directory's rules.
 - "Deep" reviews now do a second full read instead of starting another agent.

@@ -65,13 +65,13 @@ def faq(items):
     return "<h2>Common questions</h2>\n" + "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in items)
 
 
-PLUGIN = f"/plugin marketplace add {SLUG}\n/plugin install asim-khan@asimk1308-skills"
+PLUGIN = f"/plugin marketplace add {SLUG}\n/plugin install asimkhan@asimk1308-skills"
 
 
 def install(name=None):
     pick = f" --skill {name}" if name else ""
     return f"""<h2>Install {'it' if name else 'them'}</h2>
-<p>In Claude Code, install all ten as a plugin. Skill names start with <code>asim-khan</code>, for example <code>/asim-khan:{name or 'pr-review'}</code>:</p>
+<p>In Claude Code, install all ten as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:{name or 'pr-review'}</code>:</p>
 <pre><code>{PLUGIN}</code></pre>
 <p>For Codex, Cursor, GitHub Copilot, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills keep their short names:</p>
 <pre><code>npx skills add {SLUG}{pick}</code></pre>
@@ -131,7 +131,7 @@ def build():
     urls = [""] + [f"skills/{n}/" for n in skills]
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{SITE['updated']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    files["llms.txt"] = (f"# Software Engineering Skills\n\n> {h['answer']}\n\nInstall in Claude Code: `/plugin marketplace add {SLUG}`, then `/plugin install asim-khan@asimk1308-skills`\nInstall in other agents: `npx skills add {SLUG}`\nSource: {REPO}\n\n## Skills\n\n"
+    files["llms.txt"] = (f"# Software Engineering Skills\n\n> {h['answer']}\n\nInstall in Claude Code: `/plugin marketplace add {SLUG}`, then `/plugin install asimkhan@asimk1308-skills`\nInstall in other agents: `npx skills add {SLUG}`\nSource: {REPO}\n\n## Skills\n\n"
                          + "".join(f"- [{n}]({BASE}skills/{n}/): {s['short']}\n" for n, s in skills.items()))
     return files
 
