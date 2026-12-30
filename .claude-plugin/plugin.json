@@ -7,7 +7,7 @@
     "name": "Asim Khan",
     "url": "https://github.com/asimk1308"
   },
-  "homepage": "https://github.com/asimk1308/senior-staff-engineer-skills",
+  "homepage": "https://asimk1308.github.io/senior-staff-engineer-skills/",
   "repository": "https://github.com/asimk1308/senior-staff-engineer-skills",
   "license": "MIT",
   "keywords": [
@@ -24,5 +24,8 @@
     "senior-engineer",
     "debugging",
     "postmortem"
-  ]
+  ],
+  "supportUrl": "https://github.com/asimk1308/senior-staff-engineer-skills/issues",
+  "documentationUrl": "https://asimk1308.github.io/senior-staff-engineer-skills/",
+  "privacyPolicyUrl": "https://github.com/asimk1308/senior-staff-engineer-skills/blob/main/PRIVACY.md"
 }

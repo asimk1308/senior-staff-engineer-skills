@@ -6,7 +6,7 @@
     "name": "Asim Khan",
     "url": "https://github.com/asimk1308"
   },
-  "homepage": "https://github.com/asimk1308/senior-staff-engineer-skills",
+  "homepage": "https://asimk1308.github.io/senior-staff-engineer-skills/",
   "repository": "https://github.com/asimk1308/senior-staff-engineer-skills",
   "license": "MIT",
   "keywords": [
@@ -41,9 +41,10 @@
       "Why does this test fail only sometimes?",
       "Is this change safe to deploy?"
     ],
-    "websiteURL": "https://github.com/asimk1308/senior-staff-engineer-skills",
+    "websiteURL": "https://asimk1308.github.io/senior-staff-engineer-skills/",
     "supportURL": "https://github.com/asimk1308/senior-staff-engineer-skills/issues",
     "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "logo": "./assets/icon.png",
+    "privacyPolicyURL": "https://github.com/asimk1308/senior-staff-engineer-skills/blob/main/PRIVACY.md"
   }
 }
