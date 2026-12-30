@@ -2,7 +2,8 @@
 
 > Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.
 
-Install all: `npx skills add asimk1308/senior-staff-engineer-skills`
+Install in Claude Code: `/plugin marketplace add asimk1308/senior-staff-engineer-skills`, then `/plugin install asim-khan@asimk1308-skills`
+Install in other agents: `npx skills add asimk1308/senior-staff-engineer-skills`
 Source: https://github.com/asimk1308/senior-staff-engineer-skills
 
 ## Skills

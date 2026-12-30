@@ -29,6 +29,10 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;padding
 <main>
 <h1>Make your AI coding agent work like a senior engineer</h1>
 <p class="lead">Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.</p>
+<p>Claude Code:</p>
+<pre><code>/plugin marketplace add asimk1308/senior-staff-engineer-skills
+/plugin install asim-khan@asimk1308-skills</code></pre>
+<p>Other agents:</p>
 <pre><code>npx skills add asimk1308/senior-staff-engineer-skills</code></pre>
 <h2>The ten skills</h2>
 <ul class="list">
@@ -53,11 +57,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;padding
 <h2>What they are based on</h2>
 <p>Each skill was checked against published studies and Google's engineering guides. The <a href="https://github.com/asimk1308/senior-staff-engineer-skills/blob/main/RESEARCH.md">research page</a> lists every source and its limits. The <a href="https://github.com/asimk1308/senior-staff-engineer-skills/tree/main/evals">tests</a> are public too. No results are published yet.</p>
 <h2>Install them</h2>
-<p>For Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents that read <code>SKILL.md</code>:</p>
-<pre><code>npx skills add asimk1308/senior-staff-engineer-skills</code></pre>
-<p>Or install all ten as a Claude Code plugin:</p>
+<p>In Claude Code, install all ten as a plugin. Skill names start with <code>asim-khan</code>, for example <code>/asim-khan:pr-review</code>:</p>
 <pre><code>/plugin marketplace add asimk1308/senior-staff-engineer-skills
 /plugin install asim-khan@asimk1308-skills</code></pre>
+<p>For Codex, Cursor, GitHub Copilot, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills keep their short names:</p>
+<pre><code>npx skills add asimk1308/senior-staff-engineer-skills</code></pre>
+<p>Pick one way to install, or every skill shows up twice.</p>
 <h2>Common questions</h2>
 <h3>What is an agent skill?</h3>
 <p>A folder with a SKILL.md file that teaches an AI agent one job. The agent loads it only when your request matches.</p>
