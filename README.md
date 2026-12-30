@@ -1,6 +1,6 @@
 # Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Make your AI coding agent work like a senior engineer.** Twelve free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Thirteen free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -60,6 +60,7 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
 | Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
+| Whole ticket | [ticket-to-pr](skills/ticket-to-pr/SKILL.md) | Takes a ticket from open questions to a reviewed, merge-ready change, using the other skills in order | "Take this ticket end to end" |
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
 | Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains a PR or feature end to end, once in plain words and once for reviewers | "Explain this PR to me and my product manager" |
 | Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
@@ -94,7 +95,7 @@ To see a full `flow-explainer` document, read the [Spring PetClinic example](exa
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Restart Claude Code, then type `/asimkhan` to see all twelve.
+Restart Claude Code, then type `/asimkhan` to see all thirteen.
 
 ### GitHub Copilot plugin
 
@@ -174,6 +175,8 @@ flowchart LR
   J --> L[incident-postmortem]
 ```
 
+To run the whole path for one ticket, use `ticket-to-pr`. It asks the product manager's questions first, picks a flow by the size of the work, and stops for your approval on a big design.
+
 Each one also works alone. They hand over to each other, so `pr-review` leaves release safety to `merge-check` instead of half doing it.
 
 ## Principles
@@ -203,7 +206,9 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a skill that explains a pull request?** Yes, `pr-explainer`. It follows the change through the real code, across services, and explains it twice: in plain words, and in detail for reviewers. It also lists what the description claims but the code doesn't do.
 
-**Can I use them for code review only?** Yes. The plugin installs all twelve, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Is there a skill that does a whole ticket?** Yes, `ticket-to-pr`. It asks the open questions first, in words a product manager can answer, then designs, splits, builds, simplifies and reviews as the size needs. It never commits, pushes or opens a pull request unless you ask.
+
+**Can I use them for code review only?** Yes. The plugin installs all thirteen, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 

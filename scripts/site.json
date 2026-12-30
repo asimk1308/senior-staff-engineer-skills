@@ -3,8 +3,8 @@
   "home": {
     "title": "Claude Code Skills for Software Engineers: Free, Any Language",
     "h1": "Make your AI coding agent work like a senior engineer",
-    "meta": "Twelve free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
-    "answer": "Software Engineering Skills is a free, open source set of twelve agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
+    "meta": "Thirteen free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
+    "answer": "Software Engineering Skills is a free, open source set of thirteen agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
     "who": [
       "New engineers who want the review a good senior would give.",
       "Developers who build features every day and want fewer surprises.",
@@ -234,6 +234,43 @@
       "related": [
         "system-design",
         "migration-plan",
+        "pr-review"
+      ]
+    },
+    "ticket-to-pr": {
+      "title": "Claude Code Skill for a Whole Ticket: ticket-to-pr",
+      "h1": "A Claude Code skill that takes a ticket to a pull request",
+      "meta": "Free workflow skill for Claude Code, Codex and Cursor. Takes a Jira ticket from open questions to a reviewed change, and stays in scope.",
+      "short": "Takes a ticket from open questions to a reviewed change",
+      "answer": "ticket-to-pr is a free agent skill that runs a whole ticket. It asks the open questions first, picks a flow for a small story, a big story, a bug or something slow, then uses the other skills to design, split, build, simplify and review.",
+      "does": [
+        "Writes the product manager's questions in plain words, with a suggested answer.",
+        "Splits a story only when its size needs it.",
+        "Stops for your approval on a big design.",
+        "Checks the final change against the agreed scope."
+      ],
+      "say": [
+        "Take this ticket end to end",
+        "Implement this story",
+        "Start work on this Jira issue"
+      ],
+      "faq": [
+        [
+          "Does it push code or open pull requests?",
+          "Only if you ask. By default it leaves the change on your machine and tells you what is ready."
+        ],
+        [
+          "Does it need the other skills?",
+          "It works best with them. If one is missing, it says so and does that step itself."
+        ],
+        [
+          "How does it improve over time?",
+          "After each ticket it suggests at most two short lessons. It saves one only when you agree, and never edits a skill by itself."
+        ]
+      ],
+      "related": [
+        "story-splitter",
+        "system-design",
         "pr-review"
       ]
     },

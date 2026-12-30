@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.8.0 - 2026-12-30
+- New skill, ticket-to-pr: takes a story, bug or slow feature from ticket to a reviewed, merge-ready change with the other skills. Asks open questions first in plain words, picks a flow by size, stays in scope, and saves a lesson only when you agree.
+
 ## 2.7.0 - 2026-12-30
 - New skill, flow-explainer: explains an existing system through its major flows, for business and engineering readers, and checks both ends of every link.
 - Added an example document for Spring PetClinic Microservices.
