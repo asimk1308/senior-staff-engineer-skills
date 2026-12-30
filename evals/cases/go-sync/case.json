@@ -1,0 +1,11 @@
+{
+  "title": "Fetch customers in parallel",
+  "bugs": [
+    {"id": "map-race", "what": "FetchAll writes to the found map from many goroutines without a lock, which is a data race and can crash the program."},
+    {"id": "lost-errors", "what": "FetchAll drops fetch errors and always returns nil, although its comment promises an error if any customer could not be fetched."},
+    {"id": "body-leak", "what": "Fetch returns on a non-200 status before resp.Body.Close is deferred, so the response body and connection leak."}
+  ],
+  "traps": [
+    {"id": "loop-variable", "what": "Claiming the goroutine captures a shared loop variable id. go.mod says go 1.22, where each iteration has its own variable."}
+  ]
+}

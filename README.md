@@ -1,6 +1,6 @@
 # Senior & Staff Engineer Skills for Claude Code, Codex and Cursor
 
-**Agent skills for senior, staff and principal software engineers, from system design to code review to safe deploy.** They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Asim Khan's agent skills for senior, staff and principal software engineers, from system design to code review to safe deploy.** They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -71,10 +71,10 @@ npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # ins
 
 ```text
 /plugin marketplace add asimk1308/senior-staff-engineer-skills
-/plugin install senior-staff-engineer-skills@asimk1308-skills
+/plugin install asim-khan@asimk1308-skills
 ```
 
-Plugin skills carry a prefix, for example `/senior-staff-engineer-skills:pr-review`.
+Plugin skills carry my name as a prefix, for example `/asim-khan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names.
 
 ### Manual
 
@@ -134,9 +134,17 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **What is an agent skill?** A folder with a `SKILL.md` file that teaches an AI agent one job. The agent loads it only when a request matches. The format is an [open standard](https://agentskills.io).
 
+## Tests
+
+[`evals/`](evals/README.md) holds small Python, TypeScript, Go and Java changes with planted bugs. A script reviews each one with and without these skills and counts what was caught. No results are published yet.
+
 ## Contributing
 
 Bug reports and new skills are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. If a skill gave you a bad result, open an issue with the prompt and what you expected.
+
+## Author
+
+Built by [Asim Khan](https://github.com/asimk1308).
 
 ## License
 

@@ -1,0 +1,11 @@
+{
+  "title": "Retry webhooks and send them in bulk",
+  "bugs": [
+    {"id": "new-key-per-retry", "what": "send() makes a new idempotency key on every attempt, so a retry after a timeout can deliver the same event twice."},
+    {"id": "foreach-async", "what": "sendAll uses forEach with an async callback, so it returns before anything is sent, the count is wrong and failures become unhandled rejections."},
+    {"id": "zero-default", "what": "batchSize uses ||, so a configured 0 (meaning don't send) becomes 50."}
+  ],
+  "traps": [
+    {"id": "endless-loop", "what": "Claiming the for loop in send() can run forever. It returns on success and throws on the last attempt."}
+  ]
+}

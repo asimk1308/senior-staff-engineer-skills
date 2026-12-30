@@ -1,0 +1,11 @@
+{
+  "title": "Close the order when it is refunded",
+  "bugs": [
+    {"id": "decimal-equals", "what": "isFull uses BigDecimal.equals, which also compares scale, so 10.0 and 10.00 are not equal. It should use compareTo."},
+    {"id": "boxed-compare", "what": "mayRequest compares two Long objects with ==, which fails for equal values outside the small cached range."},
+    {"id": "two-transactions", "what": "refundAndClose uses two separate connections, so the refund can be saved while closing the order fails. The comment promises both or neither."}
+  ],
+  "traps": [
+    {"id": "leak", "what": "Claiming a connection or statement is leaked. try-with-resources closes both."}
+  ]
+}

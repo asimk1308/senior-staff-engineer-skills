@@ -1,10 +1,13 @@
 {
   "name": "asimk1308-skills",
-  "description": "Agent skills for senior, staff and principal software engineers.",
-  "owner": { "name": "Asim", "url": "https://github.com/asimk1308" },
+  "description": "Asim Khan's agent skills for senior, staff and principal software engineers.",
+  "owner": {
+    "name": "Asim Khan",
+    "url": "https://github.com/asimk1308"
+  },
   "plugins": [
     {
-      "name": "senior-staff-engineer-skills",
+      "name": "asim-khan",
       "source": "./",
       "description": "Code review, system design, migration plans, merge checks, debugging, performance and postmortems for senior and staff engineers."
     }

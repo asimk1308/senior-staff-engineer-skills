@@ -1,10 +1,27 @@
 {
-  "name": "senior-staff-engineer-skills",
-  "version": "2.0.0",
-  "description": "Skills for senior, staff and principal software engineers: code review, system design, design review, migration plans, merge checks, debugging, performance and postmortems. Works with any programming language.",
-  "author": { "name": "Asim", "url": "https://github.com/asimk1308" },
+  "name": "asim-khan",
+  "version": "2.1.0",
+  "description": "Asim Khan's agent skills for senior, staff and principal software engineers: code review, system design, design review, migration plans, merge checks, debugging, performance and postmortems. Works with any programming language.",
+  "author": {
+    "name": "Asim Khan",
+    "url": "https://github.com/asimk1308"
+  },
   "homepage": "https://github.com/asimk1308/senior-staff-engineer-skills",
   "repository": "https://github.com/asimk1308/senior-staff-engineer-skills",
   "license": "MIT",
-  "keywords": ["agent-skills", "claude-code", "code-review", "system-design", "pull-requests", "software-architecture", "microservices", "multi-tenant", "performance", "staff-engineer", "senior-engineer", "debugging", "postmortem"]
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "code-review",
+    "system-design",
+    "pull-requests",
+    "software-architecture",
+    "microservices",
+    "multi-tenant",
+    "performance",
+    "staff-engineer",
+    "senior-engineer",
+    "debugging",
+    "postmortem"
+  ]
 }
