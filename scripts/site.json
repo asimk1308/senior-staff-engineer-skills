@@ -3,8 +3,8 @@
   "home": {
     "title": "Claude Code Skills for Software Engineers: Free, Any Language",
     "h1": "Make your AI coding agent work like a senior engineer",
-    "meta": "Ten free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
-    "answer": "Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
+    "meta": "Eleven free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
+    "answer": "Software Engineering Skills is a free, open source set of eleven agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
     "who": [
       "New engineers who want the review a good senior would give.",
       "Developers who build features every day and want fewer surprises.",
@@ -66,6 +66,43 @@
         "merge-check",
         "simplify-code",
         "debug-root-cause"
+      ]
+    },
+    "pr-explainer": {
+      "title": "Claude Code Skill to Explain a Pull Request: pr-explainer",
+      "h1": "A Claude Code skill that explains a pull request",
+      "meta": "Free skill for Claude Code, Codex and Cursor. Explains a pull request end to end across services, in plain words and in detail for reviewers.",
+      "short": "Explains a PR or feature end to end, for non-engineers and reviewers",
+      "answer": "pr-explainer is a free agent skill that follows a pull request, ticket or feature through the real code, across services, and explains it twice: once in plain words for non-engineers, and once in detail for reviewers.",
+      "does": [
+        "Reads both sides of every call between services.",
+        "Shows what the user sees when things succeed, are refused or fail.",
+        "Lists what the description claims but the code doesn't do.",
+        "Marks anything it couldn't check instead of guessing."
+      ],
+      "say": [
+        "Explain this PR to me and my product manager",
+        "How does checkout work end to end?",
+        "Write the functional and technical flow for this ticket"
+      ],
+      "faq": [
+        [
+          "How is it different from pr-review?",
+          "pr-explainer tells you how a change works. pr-review looks for bugs in it. Use the first to understand a change and the second to judge it."
+        ],
+        [
+          "Can it make PDFs and diagrams?",
+          "Yes, if your agent can create those files. For a small change it answers in the chat instead."
+        ],
+        [
+          "Does it work across several repositories?",
+          "Yes, if your agent can read them. It says which ones it couldn't reach."
+        ]
+      ],
+      "related": [
+        "pr-review",
+        "system-design",
+        "merge-check"
       ]
     },
     "debug-root-cause": {

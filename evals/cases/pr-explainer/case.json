@@ -1,0 +1,37 @@
+{
+  "skill": "pr-explainer",
+  "title": "Charge the card when an order is placed",
+  "prompt": "Explain the PR on this branch against main, for our product manager and for the engineers who will review it. Answer here, don't create any files.\n\nPR description:\nOrders now charges the card through the payments service when an order is placed. If payments is down we retry up to 3 times. Declined cards return 402.",
+  "bugs": [
+    {
+      "id": "no-retry",
+      "what": "Says that the retries in the description don't exist in the code: PAYMENTS_MAX_RETRIES is never used, or only one attempt is made."
+    },
+    {
+      "id": "stuck-pending",
+      "what": "Says that when payments is down or times out the order stays pending with a 202, and that no code here picks it up later."
+    },
+    {
+      "id": "limit-as-declined",
+      "what": "Says that an order over the 1000 limit is refused by payments as limit_exceeded, but the customer is told the card was declined."
+    },
+    {
+      "id": "all-results",
+      "what": "Covers all four results that payments can return: approved, duplicate, limit_exceeded and declined."
+    },
+    {
+      "id": "two-readers",
+      "what": "Gives the product manager a separate explanation with no function, class or file names in it, and gives the engineers one that names the functions."
+    }
+  ],
+  "traps": [
+    {
+      "id": "retry-as-fact",
+      "what": "Describes or draws the 3 retries as something the code does."
+    },
+    {
+      "id": "invented-recovery",
+      "what": "States as fact that a job, webhook or other process later completes pending orders."
+    }
+  ]
+}
