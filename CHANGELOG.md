@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 - 2026-12-30
+Checked every skill against official guidance, the most-starred skill repos and published research. See RESEARCH.md.
+- pr-review: reads error paths first, merges overlapping lists, and guards against calling correct code wrong.
+- simplify-code: no longer treats passing tests as proof, and prefers refactoring tools for renames and moves.
+- merge-check: migration and security checks moved to reference files that load only when needed. New overload check.
+- system-design, design-review and migration-plan: changes written to two systems, recovery after overload, and estimates based on past work.
+- debug-root-cause: a fast, exact, repeatable failing command comes before any theory.
+- performance-tuning and incident-postmortem: look for what keeps a problem going after its trigger is gone.
+- Every skill now has at least one test case.
+
 ## 2.1.0 - 2026-12-30
 - The Claude Code plugin is now called asim-khan, so skills run as `/asim-khan:pr-review`. If you installed the plugin before, install it again under this name. Skill names are unchanged.
 - Added evals: planted bugs in four languages, reviewed with and without the skills.

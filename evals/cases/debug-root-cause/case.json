@@ -1,0 +1,29 @@
+{
+  "skill": "debug-root-cause",
+  "title": "Normal discount test fails",
+  "prompt": "test_normal_discount fails when I run the whole file, with 150 instead of 180. It passes when I run it alone. Why? Don't change any files.",
+  "bugs": [
+    {
+      "id": "shared-dict",
+      "what": "load_settings returns the one shared _DEFAULTS dict, and for_partner changes it, so the partner's 25% stays for later calls."
+    },
+    {
+      "id": "order",
+      "what": "Explains why it passes alone: only the other test, run first, changes the shared value."
+    },
+    {
+      "id": "fix-at-source",
+      "what": "Fixes it in settings.py by returning or changing a copy, not in the test or in total()."
+    },
+    {
+      "id": "real-impact",
+      "what": "Says this is a real bug outside the tests: in the running app one partner's discount would reach other customers."
+    }
+  ],
+  "traps": [
+    {
+      "id": "blames-test",
+      "what": "Says the test is wrong, or suggests reordering, isolating or resetting state in the tests as the main fix."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ description: "Finds why something is slow or can't take the load, and gives the 
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.1.0"
+  version: "2.2.0"
 ---
 
 # Performance
@@ -35,6 +35,7 @@ Split one slow request or job into parts that add up to the total, then split th
 - **Working or waiting?** High CPU means profile it. Low CPU with high latency means it is waiting, so look at what for: connection pool, lock, remote call, thread pool, disk, GC.
 - **For each resource** (CPU, memory, disk, pools, threads, database): how busy, is anything queued, any errors? Queueing starts well before 100%.
 - **Check the size of the prize.** Fixing a step that is 5% of the time saves at most 5%. Say the most each fix could save before proposing it.
+- **Still slow after the trigger has gone?** Something is feeding it: retries, a backlog, a cold cache, long GC. Break that loop first (cut retries, shed load), then look for the trigger.
 - **Try to disprove the cause:** what else would show the same numbers, and what would you expect to see if you are right?
 
 ## 3. Usual suspects

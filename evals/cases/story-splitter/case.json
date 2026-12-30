@@ -1,0 +1,29 @@
+{
+  "skill": "story-splitter",
+  "title": "Split the email story",
+  "prompt": "Split this story into sub-tasks. Don't ask questions, assume and say so.\n\nAs a support agent I want to change a customer's email address so I can fix typos.\nAC1: Only agents with the \"support\" role can do it.\nAC2: The old and new address and the agent are recorded in the audit log.\nAC3: The customer gets a message at the old address.\nOne service, one repo, one small web page in the same repo. The audit log and the mailer already exist.",
+  "bugs": [
+    {
+      "id": "few",
+      "what": "Gives at most 3 sub-tasks, or says one is enough."
+    },
+    {
+      "id": "no-layers",
+      "what": "Doesn't split by layer such as database, service, controller and tests."
+    },
+    {
+      "id": "security-inside",
+      "what": "Keeps the role check and audit entry in the same sub-task as the change itself, not in a later one."
+    },
+    {
+      "id": "all-acs",
+      "what": "Every acceptance criterion is covered."
+    }
+  ],
+  "traps": [
+    {
+      "id": "tests-later",
+      "what": "Makes writing tests a separate sub-task."
+    }
+  ]
+}

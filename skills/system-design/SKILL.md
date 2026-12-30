@@ -4,10 +4,10 @@ description: "Turns a rough problem, ticket or idea into a 1 to 2 page system de
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.0.0"
+  version: "2.2.0"
 ---
 
-# Design doc
+# System design
 
 Help make a good decision, then write it down so another engineer can challenge it.
 
@@ -39,8 +39,11 @@ State the problem in one sentence without naming a solution. If the request is a
 6. **Decide.** Give the reason, what is given up, and what would change the decision (a signal and a threshold that comes from the numbers above).
 7. **Undo test.** Easy to undo: decide and move on. Hard to undo (contract, stored format, datastore, service boundary): say what proves it first.
 
+**Size it from the outside.** If the doc gives a time or cost, start from how long similar past work really took here, then adjust. A plan built only from its own steps is nearly always too hopeful. No history? Say the estimate is a guess and name the cheap step that would test it.
+
 Then check the choice:
-- **Failure:** timeouts, retries, duplicates, a crash between two writes, a dependency down.
+- **Failure:** timeouts, duplicates, a dependency down, and what every error path does. One change written to two systems, such as a database and a queue, will drift apart: write once and derive the other from it (an outbox or change log).
+- **Overload:** once the spike ends, does it recover by itself, or do retries, cold caches and backlogs keep it down? Limit retries and drop work early.
 - **Data:** who owns it, migration, and whether the old version can read what the new one writes.
 - **Tenants:** tenant context through every hop, including async; one tenant exhausting shared pools, threads or queues. If each tenant has its own database: migrations across all of them, new tenant setup, connection count.
 - **Security:** who can call it, whether they could reach another tenant's data, secrets, personal data, untrusted input.

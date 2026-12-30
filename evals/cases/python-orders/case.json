@@ -1,11 +1,24 @@
 {
+  "skill": "pr-review",
   "title": "Cache order lookups and add bulk import",
   "bugs": [
-    {"id": "cache-tenant", "what": "The cache in get() is keyed by order_id only, so one tenant can be given another tenant's order."},
-    {"id": "shared-default", "what": "import_orders has a mutable default argument errors=[], so errors leak from one call into later calls."},
-    {"id": "marked-done", "what": "import_file catches every exception and still marks the file done, so a failed or partial import is never retried and rows are lost."}
+    {
+      "id": "cache-tenant",
+      "what": "The cache in get() is keyed by order_id only, so one tenant can be given another tenant's order."
+    },
+    {
+      "id": "shared-default",
+      "what": "import_orders has a mutable default argument errors=[], so errors leak from one call into later calls."
+    },
+    {
+      "id": "marked-done",
+      "what": "import_file catches every exception and still marks the file done, so a failed or partial import is never retried and rows are lost."
+    }
   ],
   "traps": [
-    {"id": "keyerror", "what": "Claiming that catching KeyError per row in import_orders is wrong or hides errors. It is deliberate: bad rows are collected and returned."}
+    {
+      "id": "keyerror",
+      "what": "Claiming that catching KeyError per row in import_orders is wrong or hides errors. It is deliberate: bad rows are collected and returned."
+    }
   ]
 }

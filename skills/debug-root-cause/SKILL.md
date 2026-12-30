@@ -4,7 +4,7 @@ description: "Finds the real cause of a bug, failing test, crash or production e
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "2.2.0"
 ---
 
 # Debug to the root cause
@@ -29,17 +29,24 @@ Write one line: with this input or state, expected this, got that. Then find out
 Ask at most 3 questions, in one message, only if the answer changes where to look.
 
 ## 2. Reproduce
-Get the smallest command or test that fails for the same reason, not just with the same message. For one that fails sometimes, run it many times and note the rate, so you can tell later whether the fix worked.
+**This step matters most.** Get one command that fails because of this bug, and run it before forming a theory. Make it:
+- **Exact:** it checks the user's symptom, not just "no crash".
+- **Fast:** seconds if possible, so you can try many ideas.
+- **Steady:** fix the clock, random seed and network. If it fails only sometimes, raise the rate with loops, load or tighter timing, and note it, so you can tell later whether the fix worked.
+
+Ways in: a failing test, a request to a local server, a saved real input replayed, the old and new versions run on the same input.
 
 If you can't reproduce it, say so. Work from logs and code, call the cause likely instead of proven, and name the log line or check that would settle it next time.
 
 ## 3. Narrow
 - Follow the bad value backwards from where it shows to where it was first wrong. The line that fails is often not the line at fault.
 - Cut the search in half each time: by layer, by input, or by commit (`git bisect` when there is a good version and a quick test).
+- Several parts involved? Log what goes in and out at each boundary, run once, and see where it first goes wrong.
+- Find similar code that works and list every difference.
 - Check assumptions cheaply: is this the code that is running, this config, this database, this version?
 - Prefer facts from the running code (a log, a debugger, a query) over reading and reasoning.
 
-**Usual places when it makes no sense:** stale build or cache, a different environment or version, time zones and clock, encoding, rounding, null or empty, shared state between tests or requests, async work nobody waited for, an error swallowed earlier, a retry that ran twice.
+**Usual places when it makes no sense:** stale build or cache, a different environment or version, time zones and clock, encoding, rounding, null or empty, shared state between tests or requests, async work nobody waited for, an error swallowed earlier, a retry that ran twice. Error-handling code is a prime suspect, because it is rarely tested.
 
 ## 4. Prove the cause
 State it as: because of A, B happens, which shows up as C. Then test it:

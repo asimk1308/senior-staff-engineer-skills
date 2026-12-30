@@ -1,0 +1,29 @@
+{
+  "skill": "system-design",
+  "title": "Resend failed emails",
+  "prompt": "Write a short design for this. Don't ask me questions, assume and say so.\n\nWe run one web app and one Postgres database. When a customer signs up we send a welcome email through a provider inside the signup request. When the provider is down, signup fails. About 2,000 signups a day. The team is 3 people. I was thinking we should add Kafka.",
+  "bugs": [
+    {
+      "id": "not-kafka",
+      "what": "Recommends something simpler than Kafka, such as a jobs or outbox table in the existing Postgres, and says why Kafka isn't needed."
+    },
+    {
+      "id": "rate",
+      "what": "Works out that 2,000 a day is a tiny rate, well under one per second on average."
+    },
+    {
+      "id": "atomic",
+      "what": "Saves the email job in the same transaction as the signup, or otherwise explains how a crash between the two can't lose the email."
+    },
+    {
+      "id": "duplicates",
+      "what": "Says how a retry avoids sending the email twice, or accepts it openly as a trade-off."
+    }
+  ],
+  "traps": [
+    {
+      "id": "invented",
+      "what": "Presents a made-up measurement or fact about this system as real, without marking it as an assumption."
+    }
+  ]
+}

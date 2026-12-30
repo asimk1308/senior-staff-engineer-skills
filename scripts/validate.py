@@ -41,10 +41,16 @@ def check_skill(folder, readme):
         errors.append(f"{folder.name}: body is empty")
     if len(text.splitlines()) > 500:
         errors.append(f"{folder.name}: over 500 lines")
+    for target in re.findall(r"\]\((?!https?://|#)([^)#]+)\)", match.group(2)):
+        if not (folder / target).is_file():
+            errors.append(f"{folder.name}: broken link {target}")
+    if folder.name not in tested:
+        errors.append(f"{folder.name}: no case in evals/cases")
     if f"skills/{folder.name}/SKILL.md" not in readme:
         errors.append(f"{folder.name}: not linked in README.md")
 
 
+tested = {json.loads(p.read_text(encoding="utf-8"))["skill"] for p in (ROOT / "evals" / "cases").glob("*/case.json")}
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 folders = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
 if not folders:

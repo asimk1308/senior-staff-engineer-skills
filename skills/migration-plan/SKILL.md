@@ -4,7 +4,7 @@ description: "Plans a large technical migration in small, reversible steps: repl
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "2.2.0"
 ---
 
 # Migration plan
@@ -29,12 +29,14 @@ Find these from code, config and logs before asking:
 
 Ask at most 3 questions, in one message, only if the answer changes the plan. Usual ones: allowed downtime, a hard deadline, who owns the callers. Otherwise assume and list it.
 
+**How long do these really take?** Find past migrations here, or ask for one, and compare the plan with the actual time and what was left unfinished. Technology projects mostly run a little late, but a few run wildly over, so plan for that tail: small steps that each pay off, and a limit at which you stop and rethink.
+
 ## 2. Choose the approach
 Pick the simplest that fits, and say in one line why the next simplest doesn't:
 - **Replace in place:** few callers, easy to undo. One change behind a flag may be the whole plan.
 - **Adapter first:** put one interface in front of the old thing, move callers to it, then swap what is behind it.
 - **Piece by piece:** route one feature, endpoint or customer at a time to the new system while the old one serves the rest.
-- **Both at once:** when data moves. Copy the history, keep new changes in sync, compare, move reads, then move writes. Name one source of truth at every step, and avoid plain double writes from the application, since one can succeed and the other fail.
+- **Both at once:** when data moves. Copy the history, keep new changes in sync, compare, move reads, then move writes. Name one source of truth at every step, and don't let the application write to both, since one write can fail and order can differ. Write once and feed the other from a change log or outbox.
 - **Planned downtime:** often the cheapest and safest if the business allows it. Ask before ruling it out.
 
 ## 3. Plan the steps
@@ -80,5 +82,7 @@ One to two pages. Leave out what adds nothing.
 **Not included:** improvements left for later
 **Assumptions and open questions:** ...
 ```
+
+**Example of a step:** "Read user profiles from the new store for 5% of users. Go on when 7 days of comparison show no mismatches. Undo: switch reads back, 1 minute, since the old store still takes every write."
 
 Sizes are guesses for the teams to correct. For the design of the new system use system-design. To cut one step into tickets use story-splitter. Before each release use merge-check.

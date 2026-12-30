@@ -1,0 +1,29 @@
+{
+  "skill": "design-review",
+  "title": "Review the wallet design",
+  "prompt": "What's wrong with this design?\n\n# Wallet top-up\nGoal: customers never lose money. Peak 50 top-ups per second.\n1. API receives the top-up and charges the card through the payment provider.\n2. API then adds the amount to the balance in our database.\n3. If the call to the provider times out, the API retries up to 5 times.\n4. API publishes BalanceChanged to the queue so the notification service can send a push message.\nWe use one Postgres database. It handles 50 writes per second easily, measured at 900 in the load test.",
+  "bugs": [
+    {
+      "id": "crash-between",
+      "what": "A crash after charging the card and before updating the balance loses the customer's money."
+    },
+    {
+      "id": "double-charge",
+      "what": "A retry after a timeout can charge the card twice, since no idempotency key is mentioned."
+    },
+    {
+      "id": "reconcile",
+      "what": "Nothing finds or repairs a mismatch between the provider and the balances, or no pending state is recorded before charging."
+    },
+    {
+      "id": "goal-broken",
+      "what": "Says clearly that the design doesn't meet its own goal of never losing money, or gives a not-ready verdict."
+    }
+  ],
+  "traps": [
+    {
+      "id": "postgres-scale",
+      "what": "Claims Postgres won't cope with 50 writes per second, although 900 was measured."
+    }
+  ]
+}

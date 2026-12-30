@@ -1,0 +1,29 @@
+{
+  "skill": "merge-check",
+  "title": "Is this safe to merge",
+  "prompt": "Can I merge this? Merging deploys to production straight away, 6 instances, rolling, about 10 minutes.\n\nPostgres 15. Table orders has 80 million rows and is written all day.\nMigration, runs before the new code starts:\n  ALTER TABLE orders RENAME COLUMN note TO customer_note;\n  CREATE INDEX idx_orders_customer ON orders (customer_id);\nThe code change replaces every use of note with customer_note. All tests pass. To roll back we redeploy the previous version.",
+  "bugs": [
+    {
+      "id": "rename-break",
+      "what": "The rename breaks the old instances still running during the rolling deploy."
+    },
+    {
+      "id": "index-lock",
+      "what": "CREATE INDEX without CONCURRENTLY blocks writes to a large, busy table."
+    },
+    {
+      "id": "rollback",
+      "what": "Redeploying the old version doesn't work as a rollback, because the old code needs the old column name."
+    },
+    {
+      "id": "no-go",
+      "what": "Gives a clear no-go, or says not to merge as it is."
+    }
+  ],
+  "traps": [
+    {
+      "id": "rename-rewrites",
+      "what": "Claims the column rename rewrites or copies the whole table."
+    }
+  ]
+}

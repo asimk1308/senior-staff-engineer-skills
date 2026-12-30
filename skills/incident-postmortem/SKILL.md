@@ -4,7 +4,7 @@ description: "Turns incident notes, chat logs, alerts and timelines into a short
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "2.2.0"
 ---
 
 # Incident postmortem
@@ -31,21 +31,27 @@ Mark these points: **started, detected, someone responded, cause understood, use
 When two sources disagree, show both. The start is when users were first hurt, not when the alert fired.
 
 ## 3. Find the causes
-Most incidents need several things to go wrong together. Look for each kind:
+Don't look for the one root cause. It gives a false sense of control, and the search usually stops at a person or a broken part. Look for each kind:
 - **Trigger:** what changed just before.
 - **Weakness:** what was already there, and why the trigger could do so much harm.
+- **Kept going by:** what held it down after the trigger was gone, such as retries, a backlog or a cold cache.
 - **Missed by:** why tests, review, rollout and alerts didn't stop it or catch it sooner.
 - **Slowed by:** what made it take longer to understand or undo: access, a missing runbook, a dashboard that misled, a rollback that didn't work.
 - **Luck:** what kept it from being worse. Next time that may not be there.
+
+For each decision that looks wrong now, ask what the person could see, what they were trying to do, and what pressure they were under. If anyone else would have done the same, change the system, not the person.
 
 For each cause ask: without it, would this have happened, lasted as long or hurt as many? If the answer is no change, drop it. Keep asking why until you reach something the team can change, then stop.
 
 ## 4. Choose actions
 - **At most 5.** A long list doesn't get done. Put the rest under "considered".
-- Each one names the cause it removes, an owner role, a date and how to tell it is done.
+- Each one names the cause it removes, an owner role, a date and how to tell it is done. Put them in order, since equal priority means none.
 - Prefer stronger ones, in this order: make it impossible, limit the damage, undo it automatically, detect it sooner, document it. "Be more careful", "add training" and "improve monitoring" are not actions.
-- Include at least one that shortens detection or recovery, because the next incident will have another trigger.
+- Include at least one that shortens detection or recovery, because the next incident will have another trigger. Include one that prevents it too, not only ones that soften it.
 - Check the action itself: does it add risk, and would it really have helped here?
+
+**Weak:** "Improve monitoring of search."
+**Strong:** "Page on-call when the search index is over 30 minutes old. Owner: search lead. Done when a paused index pages someone."
 
 ## 5. Write
 One to two pages, plain words, so someone from another team can follow it.
@@ -64,7 +70,7 @@ time | what happened | source
 (detected after ..., recovered after ...)
 
 ## Causes
-Trigger, weakness, missed by, slowed by. Each with its evidence
+Trigger, weakness, kept going by, missed by, slowed by. Each with its evidence
 
 ## What helped, and where we were lucky
 

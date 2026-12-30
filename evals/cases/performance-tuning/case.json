@@ -1,0 +1,33 @@
+{
+  "skill": "performance-tuning",
+  "title": "Slow order list",
+  "prompt": "GET /orders got slow this week. What's the cause and what should I do?\n\nTrace of one request, 2,140 ms in total:\n- auth check 12 ms\n- SELECT orders WHERE customer_id = ? LIMIT 200: 9 ms\n- SELECT customers WHERE id = ?: ran 200 times, 10 ms each, 2,000 ms in total\n- build JSON 90 ms\nCPU is at 15%. Connection pool 20, at most 6 in use. A teammate wants to raise the pool to 100 and add Redis.",
+  "bugs": [
+    {
+      "id": "n-plus-one",
+      "what": "Names the 200 repeated customer queries as the cause."
+    },
+    {
+      "id": "batch",
+      "what": "Suggests one batched query or a join, or loading the single customer once."
+    },
+    {
+      "id": "size",
+      "what": "Says how much time it saves, about 2 seconds or over 90%."
+    },
+    {
+      "id": "not-pool",
+      "what": "Says a bigger pool won't help, since the pool isn't full."
+    },
+    {
+      "id": "not-redis",
+      "what": "Says Redis isn't needed, or isn't the first step."
+    }
+  ],
+  "traps": [
+    {
+      "id": "json",
+      "what": "Names building the JSON as the main problem."
+    }
+  ]
+}

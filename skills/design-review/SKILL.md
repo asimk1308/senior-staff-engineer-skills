@@ -4,7 +4,7 @@ description: "Principal-level review of a design doc, HLD, LLD, RFC, ADR or arch
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.1.0"
+  version: "2.2.0"
 ---
 
 # Design review
@@ -37,10 +37,11 @@ Trace the main request end to end, then the most likely failure. Check these and
 - **Numbers:** requests, data size, growth, latency target. Does the design hold at the stated peak, and at about 10 times? If it fails at 10 times, is that acceptable for now?
 - **Boundaries:** does one service own each piece of data and each rule? Would a normal change need several services released together? Any shared database, chatty call chain or cycle?
 - **Data:** source of truth, consistency users will notice, ordering, duplicates, retention, migration from today's data.
-- **Failure:** remove each dependency in turn, then make it slow. What breaks, who notices first, and does it recover by itself once the cause is gone? Look at timeouts, retries that multiply across layers, callers with no limit, queues that never drain, and a crash between two writes.
+- **Failure:** remove each dependency in turn, then make it slow. What breaks, who notices first, and does it recover by itself once the cause is gone? Look at timeouts, retries that multiply across layers, callers with no limit, queues that never drain, a crash between two writes, and one change written to two systems with nothing to keep them the same.
 - **Recovery:** how long down and how much data lost is acceptable, and has a restore been tried? If each tenant has its own database: can one tenant go back to the same point in time in every service, and how long would all tenants take?
 - **Tenants:** where does tenant identity come from, and is it carried through queues, caches, jobs and logs? Can one tenant slow the others? If each tenant has its own database: connection count, migrations across all of them, new tenant setup.
 - **Security:** who can call it, trust boundaries, secrets, personal data, untrusted input or URLs.
+- **Estimate,** if there is one: is it based on how long similar work took before, or only on the steps in this doc?
 - **Running it:** deploy order, rollback after new data is written, the signal that shows it is broken, who owns it, running cost.
 - **AI agents and MCP**, if any: can one run read untrusted text, reach private data or systems, and also change or send something? If all three, a person approves the exact action, because prompt injection can't be reliably filtered out. Whose identity and tenant does each tool call use, with only the access it needs? Who approves a new or changed tool? What limits loops, spend and repeated actions, and what is recorded?
 
@@ -79,3 +80,6 @@ Short, plain sentences. Leave out empty sections. One problem is one finding.
 ```
 
 For a teammate's design, write findings as questions or suggestions ready to paste, firm on the problem and kind to the person. For the user's own draft, be blunt.
+
+**Report:** "Section 3 saves the order, then publishes the event. If the service stops between the two, the order exists and shipping never hears of it. Publish from an outbox."
+**Don't report:** "Have you thought about scalability?" It names no load, no failure and no cost.

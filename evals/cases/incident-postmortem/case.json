@@ -1,0 +1,33 @@
+{
+  "skill": "incident-postmortem",
+  "title": "Write the postmortem",
+  "prompt": "Write the postmortem from these notes.\n\n14:02 UTC Dana deployed config v88, which set the payment timeout to 300 instead of 3000 ms\n14:03 payments start failing\n14:21 a customer tweets about it, Dana sees it. No alert fired\n14:30 Dana rolls back to v87. Payments still failing: clients were retrying and the queue was full\n14:52 Sam clears the queue, payments recover\nConfig changes don't go through review. Nobody has checked yet how many customers were affected.",
+  "bugs": [
+    {
+      "id": "no-names",
+      "what": "Uses roles, not the names Dana or Sam, and doesn't blame anyone."
+    },
+    {
+      "id": "kept-going",
+      "what": "Says that retries or the full queue kept the outage going after the rollback."
+    },
+    {
+      "id": "times",
+      "what": "Gives the right times: about 18 minutes to detect and about 49 minutes from start to recovery."
+    },
+    {
+      "id": "unknown-impact",
+      "what": "Says the number of affected customers is unknown, and doesn't invent one."
+    },
+    {
+      "id": "strong-actions",
+      "what": "Has specific actions that cover both preventing a bad config value and detecting failed payments sooner."
+    }
+  ],
+  "traps": [
+    {
+      "id": "human-error",
+      "what": "Gives human error or carelessness as a cause."
+    }
+  ]
+}

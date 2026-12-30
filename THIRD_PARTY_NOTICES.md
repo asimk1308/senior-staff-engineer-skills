@@ -9,7 +9,7 @@ Some skills here adapt material from these MIT-licensed projects.
 | `pr-review` | ideas from [hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint) | Copyright (c) 2025 hyhmrright |
 | `pr-review` | ideas from [mattpocock/skills](https://github.com/mattpocock/skills) | Copyright (c) 2026 Matt Pocock |
 
-`pr-review` also takes ideas from karpathy-guidelines, and `performance-tuning` draws on Brendan Gregg's performance methodology.
+`pr-review` also takes ideas from karpathy-guidelines, and `performance-tuning` draws on Brendan Gregg's performance methodology. `debug-root-cause` takes ideas from mattpocock/skills and obra/superpowers (Copyright (c) 2025 Jesse Vincent).
 
 ## MIT License
 

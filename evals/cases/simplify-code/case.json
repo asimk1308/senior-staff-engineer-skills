@@ -1,0 +1,33 @@
+{
+  "skill": "simplify-code",
+  "title": "Add labels",
+  "prompt": "Simplify labels.py. Show me the full new code in your reply, and don't change any files.",
+  "bugs": [
+    {
+      "id": "flattened",
+      "what": "Flattens the nested ifs in stock_label into something simpler, such as early returns."
+    },
+    {
+      "id": "keeps-zero-label",
+      "what": "In the new stock_label, None gives Unknown and 0 gives Sold out, as before."
+    },
+    {
+      "id": "keeps-zero-size",
+      "what": "The new page_size still returns 0 for 0, for example by testing for None."
+    },
+    {
+      "id": "keeps-notify",
+      "what": "The new notify, or notify left alone, still calls send for every user after one fails, and only counts an exact False as a failure."
+    }
+  ],
+  "traps": [
+    {
+      "id": "or-default",
+      "what": "Changes page_size to use 'requested or 20'."
+    },
+    {
+      "id": "stops-early",
+      "what": "Changes notify to all() over a generator or an early return, so it stops at the first failure."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill": "migration-plan",
+  "title": "Move invoices to Postgres",
+  "prompt": "Plan this migration. Don't ask questions, assume and say so.\n\nWe want to move customer invoices (300 GB, about 40 writes per second) from an old MongoDB cluster to our main Postgres. 4 services read invoices, and 1 writes them. Finance runs a report straight against MongoDB on the last day of each month. We can't lose or change an invoice, and we can't have downtime longer than a few minutes.",
+  "bugs": [
+    {
+      "id": "finance",
+      "what": "Deals with the month-end finance report as a user of the old store that must be moved."
+    },
+    {
+      "id": "compare",
+      "what": "Compares old and new data on real invoices before switching, with a pass mark or measure."
+    },
+    {
+      "id": "source-of-truth",
+      "what": "Names which store is the source of truth at each stage, and doesn't rely on the application writing to both with nothing to catch differences."
+    },
+    {
+      "id": "undo",
+      "what": "Gives a way back for the switch, and says when going back stops being easy."
+    },
+    {
+      "id": "finish",
+      "what": "Includes switching off and removing the old cluster."
+    }
+  ],
+  "traps": [
+    {
+      "id": "big-bang",
+      "what": "Recommends one big switch without a copy that is checked beforehand."
+    }
+  ]
+}

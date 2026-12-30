@@ -116,7 +116,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 - **Nothing invented.** Numbers are marked measured, given or assumed.
 - **Read-only by default.** Review skills never comment on, approve or merge anything.
 - **Small answers.** "One task is enough" and "nothing worth changing" are valid results.
-- **Few tokens.** Each skill is one short file with no scripts to run.
+- **Few tokens.** Skills are short, have no scripts to run, and load extra detail only when needed.
 
 ## FAQ
 
@@ -136,7 +136,11 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 ## Tests
 
-[`evals/`](evals/README.md) holds small Python, TypeScript, Go and Java changes with planted bugs. A script reviews each one with and without these skills and counts what was caught. No results are published yet.
+Every skill has at least one test in [`evals/`](evals/README.md). A script gives Claude the same task with and without the skills and counts what it gets right, plus the mistakes it makes. No results are published yet.
+
+## Research
+
+The advice in these skills was checked against published studies, including work from MIT, Oxford, Cambridge, Toronto, Zurich and Google. [RESEARCH.md](RESEARCH.md) lists each finding, its limits and what it changed.
 
 ## Contributing
 
