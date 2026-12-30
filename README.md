@@ -1,6 +1,6 @@
 # Backend Agent Skills
 
-**Agent skills for backend engineers, from first design to safe deploy.** They work with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Agent skills for backend engineers, from first design to safe deploy.** They work with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`, and with **any programming language**.
 
 [![Validate skills](https://github.com/asimk1308/backend-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/backend-agent-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -10,7 +10,7 @@
 
 Most coding agents write code well and judge it badly. They praise weak designs, pad reviews with style comments and call a risky migration safe. These skills make the agent work like a senior backend engineer: show proof, name the risk, propose the smallest fix, and say "I don't know" when it doesn't.
 
-They know the things that break real services: Java and Spring Boot traps, MySQL locking, connection pools, retries, and multi-tenant systems with a database per tenant.
+Each skill works out your language, framework and database from the code, then checks for that stack's own traps: Python, TypeScript, Go, Java, C#, Ruby, Rust or anything else your agent can read. They also know what breaks services in every language, such as retries, locks, connection pools, risky migrations and tenants that can see each other's data.
 
 ## Quick start
 
@@ -48,7 +48,7 @@ REQUEST CHANGES | 🔴 1 🟠 0 🟢 0 | a1b2c3d
 A retry after a timeout sends the invoice twice.
 
 1. 🔴 Save the idempotency key before calling the gateway
-   InvoiceSender.java:88  gateway.send(invoice, UUID.randomUUID())
+   src/invoices/send.ts:88  gateway.send(invoice, randomUUID())
    Why:  the key is new on every attempt, so the gateway can't spot the retry
    Fix:  create the key once, store it with the invoice, reuse it on retry
    Test: time out the first call, retry, expect one invoice at the gateway
@@ -113,7 +113,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 ## FAQ
 
-**Do I need Java or Spring Boot?** No. The method works in any language. The Java, Spring and MySQL checks apply only when the code uses them.
+**Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 
 **Can I add my team's rules?** Yes. Put them in your repo's `AGENTS.md`, `CLAUDE.md` or `CONTRIBUTING.md`. `pr-review` reads those first and they win over the skill.
 

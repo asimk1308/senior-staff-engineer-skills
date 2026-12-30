@@ -1,10 +1,10 @@
 ---
 name: merge-check
-description: "Go or no-go check on whether a change is safe to merge and deploy: security exposure, database migrations, multi-tenant rollout, config and flag changes, deploy order, rollback, alerts. Use whenever the user asks \"can I merge this\", \"is this safe to deploy\", \"what could go wrong in prod\", or shares a migration, config change or release plan. Not a code review (pr-review)."
+description: "Go or no-go check on whether a change is safe to merge and deploy: security exposure, database migrations on any database, multi-tenant rollout, config and flag changes, deploy order, rollback, alerts. Use whenever the user asks \"can I merge this\", \"is this safe to deploy\", \"what could go wrong in prod\", or shares a migration, config change or release plan. Works with any language or stack. Not a code review (pr-review)."
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Merge check
@@ -40,16 +40,19 @@ Skip any group the change doesn't touch.
 - What must be live first: another PR, service, migration, config key, secret, permission, topic or template? Is it already in production, or only merged?
 - What happens if the services deploy in the wrong order, or one is delayed a day?
 
-**Migration (MySQL).** Check the server version and the exact statement first, since the rules differ.
-- Name the algorithm so it fails instead of silently copying the table: `ALGORITHM=INSTANT` with no `LOCK` clause, or `ALGORITHM=INPLACE, LOCK=NONE`.
-- Changing a column's type copies the table and blocks writes. Exceptions: adding `ENUM` values at the end if the storage size stays the same, and lengthening a `VARCHAR` unless it crosses 255 bytes (63 characters in `utf8mb4`).
-- Setting `NOT NULL` rebuilds the table and fails on existing NULLs. Adding a foreign key copies it; turning `foreign_key_checks` off avoids that but leaves existing bad rows unnoticed.
-- Even an instant change waits behind a long open transaction, and new queries then queue behind it. Set a short `lock_wait_timeout` and retry. Long rebuilds also delay replicas.
-- DDL commits by itself, so a script with several statements can stop half done. One change per script, safe to rerun.
-- Migrations at app startup: what if a pod is killed halfway, or the tenants take longer than the startup limit?
+**Migration.** Find the database, its version and the exact statement first, since the rules differ. Check that version's docs if you aren't sure, and never apply one database's rule to another.
+- **Lock and rewrite:** does the statement block reads or writes, copy or rewrite the table, or scan it all? How big is the table? Usual suspects: changing a type, setting `NOT NULL`, adding a foreign key, building an index.
+- **Fail loudly:** use the option that refuses to run the slow way, or the online way, if there is one.
+- **Waiting:** even an instant change waits behind a long open transaction, and new queries then queue behind it. Set a short lock timeout and retry. Long rebuilds can also delay replicas.
+- **Stopping halfway:** if schema changes can't be rolled back in a transaction, a script with several statements can stop half done. One change per script, safe to rerun.
+- **Existing rows** that break the new rule: found and fixed first?
+- Migrations at app startup: what if an instance is killed halfway, or it takes longer than the startup limit?
 - Backfills run in small batches, can resume, and stay out of startup.
+- **MySQL (InnoDB):** ask for `ALGORITHM=INSTANT`, or `ALGORITHM=INPLACE, LOCK=NONE`. Most type changes copy the table and block writes. Each DDL statement commits by itself.
+- **PostgreSQL:** build indexes with `CONCURRENTLY`, outside a transaction. Add foreign keys and checks as `NOT VALID`, then validate. Most type changes rewrite the table under a full lock.
+- **No fixed schema:** old records keep the old shape, so the code must read both.
 
-**Across tenant databases** (a database per service per tenant)
+**Across tenant databases,** if each tenant has its own
 - One test tenant first, then a few small ones, then the rest, with a cap on how many run at once.
 - What happens at a failure on tenant 40 of 200: stop or continue? Does the app work for both migrated and unmigrated tenants meanwhile?
 - How do we list which tenants are done, failed or pending, and is a rerun safe?

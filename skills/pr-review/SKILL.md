@@ -1,10 +1,10 @@
 ---
 name: pr-review
-description: "Staff-level code review of a pull request, branch or diff in any language, with extra Java, Spring Boot and multi-tenant checks. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for an independent second review. For release safety, use merge-check."
+description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for an independent second review. For release safety, use merge-check."
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Code review
@@ -27,6 +27,7 @@ metadata:
 1. Review the scope the user names and don't widen it. If none is named, use the current branch against its base, then uncommitted changes. Get the diff against the PR's target branch (`git diff <base>...HEAD`, host read tools, or pasted). Confirm it isn't empty and note the head SHA. If an earlier SHA was reviewed, read only what is new.
 2. Get the requirement before judging the diff, since many bugs only show against it: the ticket if there is one, otherwise the PR description or commits. If there is none, say so and carry on.
 3. Read only the rules files and ADRs that cover the changed paths (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `.github/copilot-instructions.md`). They beat this skill. Don't reopen a decision settled there or in the ticket, such as deliberate duplication, unless the diff shows a new problem with it.
+4. Work out the language, framework, database and their versions from the changed files and the build or lock files. Judge the code by that stack's own idioms, not another language's.
 
 Skip with one line if the PR is merged, declined or a draft and nobody asked for it anyway, or if it holds only generated files or typos. Never skip dependency bumps.
 
@@ -42,7 +43,7 @@ Skip with one line if the PR is merged, declined or a draft and nobody asked for
 - Loose matching (suffix, wildcard, name).
 - Tenant ID trusted from the request without an access check, or missing from a query, cache key, message or lock.
 - Who can trigger it, who sees whose data, unvalidated or unescaped input, secrets or personal data in code or logs.
-- New beans, defaults or shared helpers that change other callers; changed API, event or table formats that break old clients, consumers or rows.
+- New global components, defaults or shared helpers that change other callers; changed API, event or table formats that break old clients, consumers or rows.
 - Startup with the feature off or config missing.
 - Rollout: another PR, config, template or script needed first; a migration failing partway across tenant databases.
 - Nulls, empties, length limits, time zones; queries in loops, unbounded loads, unindexed lookups.
@@ -54,13 +55,18 @@ Skip with one line if the PR is merged, declined or a draft and nobody asked for
 
 **Team rules:** apply the ones written in the repo's rules files (error types, where config lives, licence headers, naming). Quote the rule. If a quality gate such as Sonar failed, report it once with its issue count. Don't count complexity yourself.
 
-Check the version in the build file before any version-dependent finding.
+**The stack's own traps:** use what you know of the language, framework and versions found in step 1, whatever they are. Ask how each of these goes wrong in that stack:
+- **Concurrency:** shared state changed without protection, blocking work on an async or event thread, a task, promise or goroutine nobody waits for, request context lost when work moves to another thread or task.
+- **Errors:** caught too broadly, ignored, or stripped of their cause; a returned error nobody checks.
+- **Resources:** files, connections, responses, locks, timers or subscriptions not released on every path, including errors.
+- **Nothing there:** null, nil, undefined, None, zero values and unchecked casts or unwraps.
+- **Framework magic:** annotations, decorators, hooks, middleware or proxies that don't apply when code is called this way, or run in the wrong order. A new global default that replaces an existing one.
+- **Database layer:** transactions that don't cover what they seem to, slow or external calls inside one, queries hidden in loops, writes whose failures are ignored.
+- **Types and data:** escape hatches that hide bad data, unvalidated input or model output, number precision, encoding, mutable values shared by accident.
 
-**Java/Spring:** `@Transactional` or `@Async` self-calls; external calls inside a transaction; `@Modifying` without one; a new scheduler, `RestTemplate` or executor bean replacing a default; security, MDC or tenant context lost or left behind on threads; `INSERT IGNORE` hiding errors; slow `ApplicationReadyEvent`; URI encoded after expansion; responses not closed.
+Report one only with proof from this code. If you aren't sure how this language or version behaves, check its docs or source, run a small test, or ask it as a question.
 
-**Python/LLM:** blocking calls in async code, broad `except`, mutable defaults, unvalidated model output, untrusted text reaching tools, unlimited loops or tokens.
-
-**TypeScript:** unhandled promises, `any` hiding bad data, unvalidated input, stale closures, missing effect cleanup.
+**Code that uses an LLM:** unvalidated output, untrusted text reaching tools, unlimited loops or tokens.
 
 ## 3. Verify
 Check existing review comments only now. Count serious ones that are real and still unfixed, and credit the reviewer.
@@ -87,12 +93,12 @@ Not checked: ... (say if login, tenant isolation, money, migrations or concurren
 **Scope:** missing / extra, or "no ticket"
 
 ### 1. 🔴 Fix stated as an action
-`path/File.java:123` with the key quoted line
+`path/to/file:123` with the key quoted line
 **Why:** the problem and its proof
 **Fix:** the smallest complete code change, with no stray diff markers (one sentence if that's enough)
 **Test:** one line
 
-🟢 `File.java:45` one line each
+🟢 `path/to/file:45` one line each
 
 **Questions:** only ones that could change the verdict
 ```

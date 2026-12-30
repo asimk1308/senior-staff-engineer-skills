@@ -4,7 +4,7 @@ description: "Turns a rough problem, ticket or idea into a 1 to 2 page design do
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Design doc
@@ -42,7 +42,7 @@ State the problem in one sentence without naming a solution. If the request is a
 Then check the choice:
 - **Failure:** timeouts, retries, duplicates, a crash between two writes, a dependency down.
 - **Data:** who owns it, migration, and whether the old version can read what the new one writes.
-- **Tenants:** tenant context through every hop, including async; one tenant exhausting shared pools, threads or queues. With a database per service per tenant: migrations across all of them, new tenant setup, connection count.
+- **Tenants:** tenant context through every hop, including async; one tenant exhausting shared pools, threads or queues. If each tenant has its own database: migrations across all of them, new tenant setup, connection count.
 - **Security:** who can call it, whether they could reach another tenant's data, secrets, personal data, untrusted input.
 - **Rollout:** order, how to turn it off, the signal that shows it is healthy.
 

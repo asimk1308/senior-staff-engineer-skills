@@ -4,7 +4,7 @@ description: "Splits a Jira story, ticket, GitHub issue or agreed design into th
 license: MIT
 metadata:
   author: asimk1308
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Story splitter
@@ -31,7 +31,7 @@ Read the ticket, acceptance criteria (AC), comments and existing sub-tasks. Stat
 Trace one request from trigger to final effect, then check privately:
 - **Ownership:** which service owns the data and the rule?
 - **Contracts:** who uses the APIs, events or schemas that change? Can old and new run together?
-- **Data:** backfill, volume, indexes. With a database per service per tenant: a migration failing partway, reruns, tenants created later.
+- **Data:** backfill, volume, indexes. If each tenant has its own database: a migration failing partway, reruns, tenants created later.
 - **Failure:** timeout, retry, duplicate, crash between two writes. Idempotency ships with the write.
 - **Security:** who can call it, tenant scope, secrets, untrusted input.
 - **Rollout:** deploy order, how to turn it off, and whether the old version can read data the new one wrote.
