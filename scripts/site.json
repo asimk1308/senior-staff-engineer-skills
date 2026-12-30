@@ -1,0 +1,369 @@
+{
+  "updated": "2026-12-30",
+  "home": {
+    "title": "Claude Code Skills for Software Engineers: Free, Any Language",
+    "h1": "Make your AI coding agent work like a senior engineer",
+    "meta": "Ten free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
+    "answer": "Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
+    "who": [
+      "New engineers who want the review a good senior would give.",
+      "Developers who build features every day and want fewer surprises.",
+      "Senior, staff and principal engineers who design systems and approve releases.",
+      "People who work alone and need a second opinion."
+    ],
+    "faq": [
+      [
+        "What is an agent skill?",
+        "A folder with a SKILL.md file that teaches an AI agent one job. The agent loads it only when your request matches."
+      ],
+      [
+        "Which Claude Code skill should a developer install first?",
+        "From this set, start with pr-review. Run it on your own branch before you ask a teammate. Add debug-root-cause next."
+      ],
+      [
+        "Are the skills free?",
+        "Yes. They are open source under the MIT License."
+      ],
+      [
+        "Do they work with Codex and Cursor?",
+        "Yes. They use the open Agent Skills format, which Claude Code, Codex, Cursor, GitHub Copilot and Gemini CLI can read."
+      ]
+    ]
+  },
+  "skills": {
+    "pr-review": {
+      "title": "Claude Code Skill for Code Review: pr-review",
+      "h1": "A Claude Code skill for code review",
+      "meta": "Free code review skill for Claude Code, Codex and Cursor. Finds real bugs in a pull request, with the file, line, proof and fix. Works in any language.",
+      "short": "Reviews a pull request for real bugs, with proof and a fix",
+      "answer": "pr-review is a free agent skill that reviews a pull request, branch or diff in any programming language. It reports bugs it can prove, with the file, the line and the smallest fix, and leaves out style nitpicks.",
+      "does": [
+        "Reads error handling first, where many serious outages start.",
+        "Checks races, lost work, security, access rules and weak tests.",
+        "Tries to disprove its own findings before showing them.",
+        "Only reports to you. It never comments on or approves the pull request."
+      ],
+      "say": [
+        "Review this branch against main",
+        "Review this PR before I ask my team",
+        "Do a deep review of the payment changes"
+      ],
+      "faq": [
+        [
+          "Does it replace a human reviewer?",
+          "No. It catches problems before a teammate spends time on them. A person should still approve the change."
+        ],
+        [
+          "Which languages does it support?",
+          "Any language your AI agent can read. It works out the language, framework and version from your code."
+        ],
+        [
+          "Can it follow my team's rules?",
+          "Yes. Put them in AGENTS.md, CLAUDE.md or CONTRIBUTING.md. It reads those first, and they win over the skill."
+        ]
+      ],
+      "related": [
+        "merge-check",
+        "simplify-code",
+        "debug-root-cause"
+      ]
+    },
+    "debug-root-cause": {
+      "title": "Claude Code Skill for Debugging: debug-root-cause",
+      "h1": "A Claude Code skill for debugging",
+      "meta": "Free debugging skill for Claude Code, Codex and Cursor. Reproduces the bug, proves the cause, then makes the smallest fix. Works in any language.",
+      "short": "Reproduces a bug, proves the cause, then fixes it",
+      "answer": "debug-root-cause is a free agent skill that stops your AI agent from guessing at fixes. It gets one command that fails because of the bug, tests one idea at a time, proves the cause and only then changes code.",
+      "does": [
+        "Turns a vague bug into a fast, repeatable failing command.",
+        "Handles bugs that appear only sometimes or only in production.",
+        "Follows a bad value back to where it first went wrong.",
+        "Adds a test that fails before the fix and passes after it."
+      ],
+      "say": [
+        "Why does this test fail only sometimes?",
+        "It works locally but not in production. Why?",
+        "Find the cause of this stack trace"
+      ],
+      "faq": [
+        [
+          "Why does my AI agent keep trying random fixes?",
+          "It usually starts from a theory, not a failing test. This skill makes it reproduce the bug first, so each idea can be checked."
+        ],
+        [
+          "Does it change my code?",
+          "Only if you ask for a fix. If you ask why something fails, it explains and offers one."
+        ]
+      ],
+      "related": [
+        "pr-review",
+        "performance-tuning",
+        "incident-postmortem"
+      ]
+    },
+    "system-design": {
+      "title": "Claude Skill for System Design and Architecture: system-design",
+      "h1": "A Claude skill for system design and architecture",
+      "meta": "Free system design skill for Claude Code, Codex and Cursor. Turns a rough idea into a 1 to 2 page design with numbers, two real options and a decision.",
+      "short": "Writes a 1 to 2 page system design, RFC or ADR",
+      "answer": "system-design is a free agent skill that turns a rough idea or ticket into a short design doc. It works out rough numbers, compares two options that would both work, and says what you give up with each.",
+      "does": [
+        "Writes an HLD, LLD, RFC or ADR at the right size.",
+        "Starts with the simplest design that meets the goal.",
+        "Marks every number as given, measured or assumed.",
+        "Covers failure, overload, security and rollout."
+      ],
+      "say": [
+        "Kafka or polling for order updates?",
+        "Write a design doc for resending failed emails",
+        "Turn this ticket into an ADR"
+      ],
+      "faq": [
+        [
+          "Is it for system design interviews?",
+          "It is built for real work, but the same steps help in an interview: goals, numbers, options, trade-offs."
+        ],
+        [
+          "Will it suggest too many services?",
+          "It is told not to. Each new service, queue or cache needs a goal or a number that forces it."
+        ]
+      ],
+      "related": [
+        "design-review",
+        "migration-plan",
+        "story-splitter"
+      ]
+    },
+    "design-review": {
+      "title": "Claude Skill for Design Doc and Architecture Review: design-review",
+      "h1": "A Claude skill for reviewing design docs",
+      "meta": "Free design review skill for Claude Code, Codex and Cursor. Finds what a design doc, RFC or architecture is missing, risking or overbuilding.",
+      "short": "Finds what a design is missing, risks or overbuilds",
+      "answer": "design-review is a free agent skill that challenges a design doc, RFC or architecture idea before you build it. It gives a clear verdict, the few problems that would cost the most, and questions for the author.",
+      "does": [
+        "Looks for what is missing before judging what is there.",
+        "Describes a real situation for each problem, not a vague worry.",
+        "Flags parts nobody needs, with what they cost to run.",
+        "Writes comments you can paste for a teammate."
+      ],
+      "say": [
+        "What's wrong with this design?",
+        "Will this architecture scale?",
+        "Give me a second opinion on this RFC"
+      ],
+      "faq": [
+        [
+          "Can I use it on my own draft?",
+          "Yes. It is blunt with your own draft, and polite when it writes for a teammate."
+        ],
+        [
+          "What does it check?",
+          "The problem, simpler options, numbers, data, failures, recovery, security, running cost and rollout."
+        ]
+      ],
+      "related": [
+        "system-design",
+        "migration-plan",
+        "pr-review"
+      ]
+    },
+    "simplify-code": {
+      "title": "Claude Code Skill for Refactoring: simplify-code",
+      "h1": "A Claude Code skill for refactoring and clean code",
+      "meta": "Free refactoring skill for Claude Code, Codex and Cursor. Removes duplication and needless complexity without changing what the code does.",
+      "short": "Cleans up code without changing what it does",
+      "answer": "simplify-code is a free agent skill that cleans up code you have just written, or code an AI wrote for you. It removes duplication, dead code and needless complexity while the code keeps doing exactly the same thing.",
+      "does": [
+        "Compares old and new behaviour, not only the test results.",
+        "Never removes validation, security checks or limits.",
+        "Warns about tidy-ups that quietly change behaviour.",
+        "Says so when there is nothing worth changing."
+      ],
+      "say": [
+        "Clean up what we just wrote",
+        "This AI code is too much. Simplify it",
+        "Find duplication in this module, don't change it yet"
+      ],
+      "faq": [
+        [
+          "Is it safe to let AI refactor code?",
+          "Not blindly. Tests can pass while behaviour changes, so this skill also runs the old and new versions side by side."
+        ],
+        [
+          "Will it fix bugs too?",
+          "No. It reports them separately, because mixing a fix with a clean-up hides both."
+        ]
+      ],
+      "related": [
+        "pr-review",
+        "debug-root-cause",
+        "merge-check"
+      ]
+    },
+    "merge-check": {
+      "title": "Claude Code Skill for Safe Deploys and Migrations: merge-check",
+      "h1": "A Claude Code skill to check if a deploy is safe",
+      "meta": "Free pre-deploy check for Claude Code, Codex and Cursor. Go or no-go on database migrations, config changes, rollback and security.",
+      "short": "Gives a go or no-go before you merge and deploy",
+      "answer": "merge-check is a free agent skill that answers one question: is this safe to merge and deploy? It checks migrations, config, deploy order, rollback and security, then gives a go or no-go with the reasons.",
+      "does": [
+        "Finds changes that break while old and new versions run together.",
+        "Checks MySQL and PostgreSQL migrations for locks and rewrites.",
+        "Names the exact way back, and the point where there isn't one.",
+        "Says what to watch after the release."
+      ],
+      "say": [
+        "Can I merge this?",
+        "Is this migration safe on a big table?",
+        "What could go wrong in production?"
+      ],
+      "faq": [
+        [
+          "How is it different from a code review?",
+          "A code review asks if the code is right. This asks what happens between merging it and running it for real."
+        ],
+        [
+          "Does it deploy anything?",
+          "No. It only reads and reports."
+        ]
+      ],
+      "related": [
+        "pr-review",
+        "migration-plan",
+        "incident-postmortem"
+      ]
+    },
+    "performance-tuning": {
+      "title": "Claude Code Skill for Performance and Slow Queries: performance-tuning",
+      "h1": "A Claude Code skill for slow code and slow queries",
+      "meta": "Free performance skill for Claude Code, Codex and Cursor. Finds why an API, query or job is slow and gives the smallest fix, with proof.",
+      "short": "Finds the bottleneck and the smallest fix",
+      "answer": "performance-tuning is a free agent skill that finds why an API, database query, job or page is slow. It shows where the time goes, fixes the biggest part first and measures before and after.",
+      "does": [
+        "Works from traces, query plans, profiles and metrics.",
+        "Finds N+1 queries, busy pools, locks and retry loops.",
+        "Says how much time each fix could save.",
+        "Tells you which popular ideas won't help."
+      ],
+      "say": [
+        "Why is this endpoint slow?",
+        "Read this EXPLAIN and fix the query",
+        "Our p99 jumped after the last release"
+      ],
+      "faq": [
+        [
+          "What if I have no measurements?",
+          "It lists the likely causes in order and the one or two quickest checks that would tell them apart."
+        ],
+        [
+          "Will it just add a cache?",
+          "No. A cache comes last, because it can hide the real cause and is one more thing to run."
+        ]
+      ],
+      "related": [
+        "debug-root-cause",
+        "merge-check",
+        "system-design"
+      ]
+    },
+    "story-splitter": {
+      "title": "Claude Skill to Split Jira Stories into Tasks: story-splitter",
+      "h1": "A Claude skill to split a Jira story into tasks",
+      "meta": "Free planning skill for Claude Code, Codex and Cursor. Splits a Jira story, ticket or GitHub issue into the few sub-tasks it really needs.",
+      "short": "Splits a ticket into the few sub-tasks it needs",
+      "answer": "story-splitter is a free agent skill that breaks a Jira story, ticket or GitHub issue into small sub-tasks you can build, review and ship one at a time. It often says two or three are enough, or even one.",
+      "does": [
+        "Cuts by working outcome, not by database, API and screen.",
+        "Keeps tests and security checks inside each task.",
+        "Gives a clear done-when for every task.",
+        "Shows the order, the risks and what to drop first."
+      ],
+      "say": [
+        "Break down this ticket",
+        "How should I do this story?",
+        "Split this into sub-tasks I can finish in two days each"
+      ],
+      "faq": [
+        [
+          "Does it create the tickets in Jira?",
+          "Only if you ask and your agent is connected to Jira. By default it gives you the text to paste."
+        ],
+        [
+          "How big should a task be?",
+          "Usually up to two days of work and one pull request that is easy to review."
+        ]
+      ],
+      "related": [
+        "system-design",
+        "pr-review",
+        "migration-plan"
+      ]
+    },
+    "migration-plan": {
+      "title": "Claude Skill for Legacy Migration Planning: migration-plan",
+      "h1": "A Claude skill to plan a legacy migration",
+      "meta": "Free migration planning skill for Claude Code, Codex and Cursor. Plans a database, framework or legacy system move in small steps you can undo.",
+      "short": "Plans a big migration in steps you can undo",
+      "answer": "migration-plan is a free agent skill that plans a large move, such as a new database, framework or service, or splitting a monolith. It gives small steps, proof to go on, a way back for each one and a date to switch the old system off.",
+      "does": [
+        "Asks first if the migration is worth doing.",
+        "Finds users of the old system that nobody listed.",
+        "Compares old and new before you switch.",
+        "Plans the end, so you don't run both systems for years."
+      ],
+      "say": [
+        "How do we get off this database?",
+        "Plan our move from a monolith to services",
+        "Upgrade this framework without stopping releases"
+      ],
+      "faq": [
+        [
+          "Is it for a single schema change?",
+          "No. Use merge-check for that. This one is for moves that take weeks or involve several services."
+        ],
+        [
+          "Does it run the migration?",
+          "No. It writes the plan and never moves data or traffic."
+        ]
+      ],
+      "related": [
+        "merge-check",
+        "system-design",
+        "story-splitter"
+      ]
+    },
+    "incident-postmortem": {
+      "title": "Claude Skill for Blameless Postmortems: incident-postmortem",
+      "h1": "A Claude skill to write a blameless postmortem",
+      "meta": "Free postmortem skill for Claude Code, Codex and Cursor. Turns incident notes into a short blameless report with a timeline, causes and actions.",
+      "short": "Turns outage notes into a short blameless postmortem",
+      "answer": "incident-postmortem is a free agent skill that turns chat logs, alerts and notes into a one to two page postmortem. It builds a checked timeline, finds what combined to cause the outage and picks a few actions that would really help.",
+      "does": [
+        "Uses roles instead of names, and never blames a person.",
+        "Marks missing facts as unknown instead of inventing them.",
+        "Looks for what kept the outage going after the trigger was gone.",
+        "Limits actions to five, each with an owner and a check."
+      ],
+      "say": [
+        "Write the postmortem for this outage",
+        "Turn this incident channel into a timeline",
+        "Review our postmortem draft"
+      ],
+      "faq": [
+        [
+          "Can I use it during an incident?",
+          "It will tell you to restore service first and save the evidence. The write-up comes after."
+        ],
+        [
+          "What makes a good action item?",
+          "Someone owns it, it has a date, and you can check that it is done. \"Improve monitoring\" fails all three."
+        ]
+      ],
+      "related": [
+        "debug-root-cause",
+        "merge-check",
+        "performance-tuning"
+      ]
+    }
+  }
+}

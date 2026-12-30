@@ -60,11 +60,16 @@ for folder in folders:
 for target in re.findall(r"\]\((?!https?://|#)([^)#]+)\)", readme):
     if not (ROOT / target).exists():
         errors.append(f"README.md: broken link {target}")
-for manifest in ("plugin.json", "marketplace.json"):
+versions = set()
+for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".codex-plugin/plugin.json",
+                 ".cursor-plugin/plugin.json", ".agents/plugins/marketplace.json"):
     try:
-        json.loads((ROOT / ".claude-plugin" / manifest).read_text(encoding="utf-8"))
+        data = json.loads((ROOT / manifest).read_text(encoding="utf-8"))
+        versions.update(item["version"] for item in [data, *data.get("plugins", [])] if "version" in item)
     except (OSError, ValueError) as exc:
         errors.append(f"{manifest}: {exc}")
+if len(versions) != 1:
+    errors.append(f"plugin files disagree on the version: {sorted(versions)}")
 
 for error in errors:
     print(f"ERROR {error}")

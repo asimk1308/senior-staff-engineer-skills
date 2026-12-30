@@ -18,3 +18,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python scripts/validate.py
+      - run: python scripts/build_site.py --check

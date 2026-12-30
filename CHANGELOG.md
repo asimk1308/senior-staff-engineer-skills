@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0 - 2026-12-30
+- Written for every software engineer, not only senior and staff.
+- Added plugin files for Codex and Cursor, and an icon.
+- Added a website with one page per skill.
+
 ## 2.2.0 - 2026-12-30
 Checked every skill against official guidance, the most-starred skill repos and published research. See RESEARCH.md.
 - pr-review: reads error paths first, merges overlapping lists, and guards against calling correct code wrong.

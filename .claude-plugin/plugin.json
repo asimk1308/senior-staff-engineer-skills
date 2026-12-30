@@ -1,7 +1,8 @@
 {
   "name": "asim-khan",
-  "version": "2.2.0",
-  "description": "Asim Khan's agent skills for senior, staff and principal software engineers: code review, system design, design review, migration plans, merge checks, debugging, performance and postmortems. Works with any programming language.",
+  "displayName": "Senior & Staff Engineer Skills",
+  "version": "2.3.0",
+  "description": "Skills that make your AI coding agent work like a senior engineer. For every software engineer, in any programming language: code review, system design, debugging, performance, safe deploys and more.",
   "author": {
     "name": "Asim Khan",
     "url": "https://github.com/asimk1308"

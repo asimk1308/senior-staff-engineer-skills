@@ -1,0 +1,49 @@
+{
+  "name": "asim-khan",
+  "version": "2.3.0",
+  "description": "Skills that make your AI coding agent work like a senior engineer. For every software engineer, in any programming language: code review, system design, debugging, performance, safe deploys and more.",
+  "author": {
+    "name": "Asim Khan",
+    "url": "https://github.com/asimk1308"
+  },
+  "homepage": "https://github.com/asimk1308/senior-staff-engineer-skills",
+  "repository": "https://github.com/asimk1308/senior-staff-engineer-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "code-review",
+    "system-design",
+    "pull-requests",
+    "software-architecture",
+    "microservices",
+    "multi-tenant",
+    "performance",
+    "staff-engineer",
+    "senior-engineer",
+    "debugging",
+    "postmortem"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Senior & Staff Engineer Skills",
+    "shortDescription": "Senior-level review, design and debugging",
+    "longDescription": "Skills that make your AI coding agent work like a senior engineer. For every software engineer, in any programming language: code review, system design, debugging, performance, safe deploys and more.",
+    "developerName": "Asim Khan",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this branch against main",
+      "Why does this test fail only sometimes?",
+      "Is this change safe to deploy?"
+    ],
+    "websiteURL": "https://github.com/asimk1308/senior-staff-engineer-skills",
+    "supportURL": "https://github.com/asimk1308/senior-staff-engineer-skills/issues",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,19 @@
+# Software Engineering Skills
+
+> Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.
+
+Install all: `npx skills add asimk1308/senior-staff-engineer-skills`
+Source: https://github.com/asimk1308/senior-staff-engineer-skills
+
+## Skills
+
+- [pr-review](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-review/): Reviews a pull request for real bugs, with proof and a fix
+- [debug-root-cause](https://asimk1308.github.io/senior-staff-engineer-skills/skills/debug-root-cause/): Reproduces a bug, proves the cause, then fixes it
+- [system-design](https://asimk1308.github.io/senior-staff-engineer-skills/skills/system-design/): Writes a 1 to 2 page system design, RFC or ADR
+- [design-review](https://asimk1308.github.io/senior-staff-engineer-skills/skills/design-review/): Finds what a design is missing, risks or overbuilds
+- [simplify-code](https://asimk1308.github.io/senior-staff-engineer-skills/skills/simplify-code/): Cleans up code without changing what it does
+- [merge-check](https://asimk1308.github.io/senior-staff-engineer-skills/skills/merge-check/): Gives a go or no-go before you merge and deploy
+- [performance-tuning](https://asimk1308.github.io/senior-staff-engineer-skills/skills/performance-tuning/): Finds the bottleneck and the smallest fix
+- [story-splitter](https://asimk1308.github.io/senior-staff-engineer-skills/skills/story-splitter/): Splits a ticket into the few sub-tasks it needs
+- [migration-plan](https://asimk1308.github.io/senior-staff-engineer-skills/skills/migration-plan/): Plans a big migration in steps you can undo
+- [incident-postmortem](https://asimk1308.github.io/senior-staff-engineer-skills/skills/incident-postmortem/): Turns outage notes into a short blameless postmortem

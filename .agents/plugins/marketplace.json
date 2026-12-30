@@ -1,0 +1,22 @@
+{
+  "name": "asimk1308-skills",
+  "interface": {
+    "displayName": "Asim Khan's skills"
+  },
+  "plugins": [
+    {
+      "name": "asim-khan",
+      "version": "2.3.0",
+      "description": "Skills that make your AI coding agent work like a senior engineer. For every software engineer, in any programming language: code review, system design, debugging, performance, safe deploys and more.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

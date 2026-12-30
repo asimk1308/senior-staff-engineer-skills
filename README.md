@@ -1,6 +1,6 @@
-# Senior & Staff Engineer Skills for Claude Code, Codex and Cursor
+# Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Asim Khan's agent skills for senior, staff and principal software engineers, from system design to code review to safe deploy.** They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Ten free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -8,7 +8,7 @@
 
 ![Senior and Staff Engineer Skills: design, plan, build, review, ship and run](assets/social-preview.png)
 
-Most coding agents write code well and judge it badly. They praise weak designs, pad reviews with style comments and call a risky migration safe. These skills make the agent work like a senior or staff engineer: show proof, name the risk, propose the smallest fix, and say "I don't know" when it doesn't.
+Most coding agents write code well and judge it badly. They praise weak designs, pad reviews with style comments and call a risky migration safe. These skills teach it the habits of senior and staff engineers: show proof, name the risk, propose the smallest fix, and say "I don't know" when it doesn't.
 
 Each skill works out your language, framework and database from the code, then checks for that stack's own traps: Python, TypeScript, Go, Java, C#, Ruby, Rust or anything else your agent can read. They also know what breaks services in every language, such as retries, locks, connection pools, risky migrations and tenants that can see each other's data.
 
@@ -24,7 +24,7 @@ Then ask your agent in plain words:
 Review this branch against main
 ```
 
-The right skill loads by itself. See [Install](#install) for Claude Code plugins and manual setup.
+The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for Claude Code plugins and manual setup.
 
 ## Skills
 
@@ -76,6 +76,13 @@ npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # ins
 
 Plugin skills carry my name as a prefix, for example `/asim-khan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names.
 
+### Codex plugin
+
+```bash
+codex plugin marketplace add asimk1308/senior-staff-engineer-skills
+codex plugin add asim-khan@asimk1308-skills
+```
+
 ### Manual
 
 ```bash
@@ -118,9 +125,18 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 - **Small answers.** "One task is enough" and "nothing worth changing" are valid results.
 - **Few tokens.** Skills are short, have no scripts to run, and load extra detail only when needed.
 
+## Who are they for?
+
+- **New to the job?** Get the review a good senior would give you, with the reason behind each point.
+- **Building features every day?** Split tickets, find bugs and clean up code before anyone else sees it.
+- **Senior, staff or principal?** Challenge designs, plan migrations and decide if a release is safe.
+- **Working alone?** Get a second opinion when there is nobody to ask.
+
 ## FAQ
 
 **What are the best Claude Code skills for senior engineers?** The ones that help with judgment, since the agent already writes code well. Start with `pr-review` and `system-design`, then add `merge-check` before you deploy.
+
+**Do I need to be a senior engineer?** No. The skills bring the senior judgment, and they explain it in plain words. Start with `pr-review` on your own branch before you ask a teammate.
 
 **What makes these staff engineer skills?** They cover work that goes beyond one pull request: choosing a design, planning a migration, deciding if a release is safe, and learning from an outage.
 
