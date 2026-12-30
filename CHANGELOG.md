@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 - 2026-12-30
+- Skills describe steps in plain words instead of naming commands and agent files, to meet the Claude directory's rules.
+- "Deep" reviews now do a second full read instead of starting another agent.
+
 ## 2.3.0 - 2026-12-30
 - Written for every software engineer, not only senior and staff.
 - Added plugin files for Codex and Cursor, and an icon.
