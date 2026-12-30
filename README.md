@@ -14,6 +14,15 @@ Each skill works out your language, framework and database from the code, then c
 
 ## Quick start
 
+**Claude Code:** install the plugin. Skills show up under my name, for example `/asim-khan:pr-review`.
+
+```text
+/plugin marketplace add asimk1308/senior-staff-engineer-skills
+/plugin install asim-khan@asimk1308-skills
+```
+
+**Cursor, GitHub Copilot, Gemini CLI and other agents:** use the `skills` CLI. Skills keep their short names, for example `pr-review`.
+
 ```bash
 npx skills add asimk1308/senior-staff-engineer-skills
 ```
@@ -24,7 +33,7 @@ Then ask your agent in plain words:
 Review this branch against main
 ```
 
-The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for Claude Code plugins and manual setup.
+The right skill loads by itself. The [website](https://asimk1308.github.io/senior-staff-engineer-skills/) has a page for each one. See [Install](#install) for Codex, single skills and manual setup.
 
 ## Skills
 
@@ -58,6 +67,15 @@ A retry after a timeout sends the invoice twice.
 
 ## Install
 
+### Claude Code plugin
+
+```text
+/plugin marketplace add asimk1308/senior-staff-engineer-skills
+/plugin install asim-khan@asimk1308-skills
+```
+
+Plugin skills carry my name as a prefix, for example `/asim-khan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names. Pick one way to install, or every skill shows up twice.
+
 ### Any agent
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) finds your agent and copies the files.
@@ -66,15 +84,6 @@ The [`skills` CLI](https://github.com/vercel-labs/skills) finds your agent and c
 npx skills add asimk1308/senior-staff-engineer-skills --list               # see what's inside
 npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # install one
 ```
-
-### Claude Code plugin
-
-```text
-/plugin marketplace add asimk1308/senior-staff-engineer-skills
-/plugin install asim-khan@asimk1308-skills
-```
-
-Plugin skills carry my name as a prefix, for example `/asim-khan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names.
 
 ### Codex plugin
 
