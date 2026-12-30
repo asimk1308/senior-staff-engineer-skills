@@ -1,6 +1,6 @@
 # Senior & Staff Engineer Skills
 
-Ten skills that make your AI coding agent work like a senior engineer: code review, debugging, system design, design review, refactoring, safe deploys, performance, ticket splitting, migration plans and postmortems. They work in any programming language.
+Twelve skills that make your AI coding agent work like a senior engineer: code review, PR and codebase explanations, debugging, system design, design review, refactoring, safe deploys, performance, ticket splitting, migration plans and postmortems. They work in any programming language.
 
 ## Try these
 
