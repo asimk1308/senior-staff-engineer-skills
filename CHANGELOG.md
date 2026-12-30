@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0 - 2026-12-30
+- Every agent now shows the asimkhan prefix. Skills installed with `npx skills` are named `asimkhan-pr-review` and so on. If you installed them before, remove the old copies and run `npx skills add` again.
+- Plugin installs are unchanged: `/asimkhan:pr-review`.
+- README and website show plugin installs for GitHub Copilot and Codex.
+
 ## 2.4.0 - 2026-12-30
 - The plugin is now called asimkhan, so skills run as `/asimkhan:pr-review`. If you installed it as asim-khan, uninstall that and run `/plugin install asimkhan@asimk1308-skills`. Skill names are unchanged.
 - README and website show the Claude Code plugin install first.

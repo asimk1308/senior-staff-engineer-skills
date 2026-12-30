@@ -3,6 +3,7 @@ name: pr-review
 description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for a second full read. For release safety, use merge-check."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

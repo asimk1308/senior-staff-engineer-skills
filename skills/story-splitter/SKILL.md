@@ -3,6 +3,7 @@ name: story-splitter
 description: "Splits a Jira story, ticket, GitHub issue or agreed design into the few mergeable sub-tasks it really needs, planned the way a principal engineer would. Use whenever the user shares a story or ticket and asks to split it, break it down, plan the work, or create sub-tasks, even just \"how should I do this ticket\". Says so when one task is enough. Not for PR review (pr-review) or for choosing a design (system-design)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

@@ -3,6 +3,7 @@ name: system-design
 description: "Turns a rough problem, ticket or idea into a 1 to 2 page system design doc with numbers, two real options, the trade-off and the decision. Use whenever the user wants to design or architect a feature or system, choose between approaches (\"should we use Kafka or polling?\"), or write an HLD, LLD, RFC, tech spec or ADR. Not for reviewing an existing design (design-review) or cutting agreed work into sub-tasks (story-splitter)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---
