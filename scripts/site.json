@@ -71,33 +71,37 @@
     "pr-explainer": {
       "title": "Claude Code Skill to Explain a Pull Request: pr-explainer",
       "h1": "A Claude Code skill that explains a pull request",
-      "meta": "Free skill for Claude Code, Codex and Cursor. Explains what a pull request changes, before and after, and checks its description against the code.",
-      "short": "Explains what a pull request really changes",
-      "answer": "pr-explainer is a free agent skill that explains a pull request, branch or diff before you open it. It shows which user and system flows change, what happens outside the diff, and where the description and the code differ.",
+      "meta": "Free skill for Claude Code, Codex and Cursor. Explains a pull request end to end across services, in plain words and in detail for reviewers.",
+      "short": "Explains a PR or feature end to end, for non-engineers and reviewers",
+      "answer": "pr-explainer is a free agent skill that follows a pull request, ticket or feature through the real code, across services, and explains it twice: once in plain words for non-engineers, and once in detail for reviewers.",
       "does": [
-        "Says what is different for users, before and after.",
-        "Finds code outside the diff that now behaves differently.",
-        "Compares the PR description with the real change.",
-        "Gives you the best order to read the files."
+        "Reads both sides of every call between services.",
+        "Shows what the user sees when things succeed, are refused or fail.",
+        "Lists what the description claims but the code doesn't do.",
+        "Marks anything it couldn't check instead of guessing."
       ],
       "say": [
-        "Explain this PR",
-        "What does this branch change?",
-        "Write a description for my pull request"
+        "Explain this PR to me and my product manager",
+        "How does checkout work end to end?",
+        "Write the functional and technical flow for this ticket"
       ],
       "faq": [
         [
-          "How is it different from a code review?",
-          "It explains the change so you understand it. pr-review looks for bugs in it. Use the explainer first on a big or unfamiliar change."
+          "How is it different from pr-review?",
+          "pr-explainer tells you how a change works. pr-review looks for bugs in it. Use the first to understand a change and the second to judge it."
         ],
         [
-          "Can I trust the PR description?",
-          "Not always. This skill checks each claim against the diff and lists what is missing or different."
+          "Can it make PDFs and diagrams?",
+          "Yes, if your agent can create those files. For a small change it answers in the chat instead."
+        ],
+        [
+          "Does it work across several repositories?",
+          "Yes, if your agent can read them. It says which ones it couldn't reach."
         ]
       ],
       "related": [
         "pr-review",
-        "flow-explainer",
+        "system-design",
         "merge-check"
       ]
     },

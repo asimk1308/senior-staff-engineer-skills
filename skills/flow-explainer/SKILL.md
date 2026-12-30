@@ -1,11 +1,11 @@
 ---
 name: flow-explainer
-description: "Explains how an existing system works through its 3 to 7 major flows, in one short functional and technical document: what the business gets, which code runs, where data goes and what happens on failure. Proves both ends of every link between services, queues and tables. Use whenever the user is new to a codebase, inherits a system, asks how does this work, what happens when a user does X, or wants an onboarding doc, architecture overview, data flow or sequence diagram. Works with any language. Not for one PR (pr-explainer) or for judging a design (design-review)."
+description: "Explains how an existing system works through its 3 to 7 major flows, in one short functional and technical document: what the business gets, which code runs, where data goes and what happens on failure. Proves both ends of every link between services, queues and tables. Use whenever the user is new to a codebase, inherits a system, asks how does this work, what happens when a user does X, or wants an onboarding doc, architecture overview, data flow or sequence diagram. Works with any language. Not for one PR or feature (pr-explainer) or for judging a design (design-review)."
 license: MIT
 metadata:
   internal: true
   author: asimk1308
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Flow explainer

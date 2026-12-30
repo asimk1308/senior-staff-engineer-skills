@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Code Skill to Explain a Pull Request: pr-explainer</title>
-<meta name="description" content="Free skill for Claude Code, Codex and Cursor. Explains what a pull request changes, before and after, and checks its description against the code.">
+<meta name="description" content="Free skill for Claude Code, Codex and Cursor. Explains a pull request end to end across services, in plain words and in detail for reviewers.">
 <link rel="canonical" href="https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/">
 <link rel="icon" type="image/png" href="../../icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Code Skill to Explain a Pull Request: pr-explainer">
-<meta property="og:description" content="Free skill for Claude Code, Codex and Cursor. Explains what a pull request changes, before and after, and checks its description against the code.">
+<meta property="og:description" content="Free skill for Claude Code, Codex and Cursor. Explains a pull request end to end across services, in plain words and in detail for reviewers.">
 <meta property="og:url" content="https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/">
 <meta property="og:image" content="https://asimk1308.github.io/senior-staff-engineer-skills/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "pr-explainer", "description": "Free skill for Claude Code, Codex and Cursor. Explains what a pull request changes, before and after, and checks its description against the code.", "url": "https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/", "codeRepository": "https://github.com/asimk1308/senior-staff-engineer-skills", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Asim Khan", "url": "https://github.com/asimk1308"}, "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "pr-explainer", "description": "Free skill for Claude Code, Codex and Cursor. Explains a pull request end to end across services, in plain words and in detail for reviewers.", "url": "https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/", "codeRepository": "https://github.com/asimk1308/senior-staff-engineer-skills", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Asim Khan", "url": "https://github.com/asimk1308"}, "isAccessibleForFree": true}</script>
 <style>:root{--bg:#fbfcfd;--ink:#142033;--soft:#4c5a70;--line:#d9e0e9;--card:#fff;--accent:#0b6b5f;--code:#0f1b2d;--codeink:#e8f0f8}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1b2d;--ink:#eaf0f8;--soft:#aebcd0;--line:#2a3b55;--card:#15243a;--accent:#6fd3c4;--code:#091220;--codeink:#e8f0f8}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,18 +28,18 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;padding
 <header><a href="../../">Software Engineering Skills</a><a href="https://github.com/asimk1308/senior-staff-engineer-skills">View on GitHub</a></header>
 <main>
 <h1>A Claude Code skill that explains a pull request</h1>
-<p class="lead">pr-explainer is a free agent skill that explains a pull request, branch or diff before you open it. It shows which user and system flows change, what happens outside the diff, and where the description and the code differ.</p>
+<p class="lead">pr-explainer is a free agent skill that follows a pull request, ticket or feature through the real code, across services, and explains it twice: once in plain words for non-engineers, and once in detail for reviewers.</p>
 <h2>What it does</h2>
 <ul>
-<li>Says what is different for users, before and after.</li>
-<li>Finds code outside the diff that now behaves differently.</li>
-<li>Compares the PR description with the real change.</li>
-<li>Gives you the best order to read the files.</li>
+<li>Reads both sides of every call between services.</li>
+<li>Shows what the user sees when things succeed, are refused or fail.</li>
+<li>Lists what the description claims but the code doesn&#x27;t do.</li>
+<li>Marks anything it couldn&#x27;t check instead of guessing.</li>
 </ul>
 <h2>Try saying</h2>
-<pre><code>Explain this PR
-What does this branch change?
-Write a description for my pull request</code></pre>
+<pre><code>Explain this PR to me and my product manager
+How does checkout work end to end?
+Write the functional and technical flow for this ticket</code></pre>
 <h2>Install it</h2>
 <p>In Claude Code, install all twelve as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:pr-explainer</code>:</p>
 <pre><code>/plugin marketplace add asimk1308/senior-staff-engineer-skills
@@ -54,14 +54,16 @@ codex plugin add asimkhan@asimk1308-skills</code></pre>
 <pre><code>npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-explainer</code></pre>
 <p>Pick one way to install, or every skill shows up twice.</p>
 <h2>Common questions</h2>
-<h3>How is it different from a code review?</h3>
-<p>It explains the change so you understand it. pr-review looks for bugs in it. Use the explainer first on a big or unfamiliar change.</p>
-<h3>Can I trust the PR description?</h3>
-<p>Not always. This skill checks each claim against the diff and lists what is missing or different.</p>
+<h3>How is it different from pr-review?</h3>
+<p>pr-explainer tells you how a change works. pr-review looks for bugs in it. Use the first to understand a change and the second to judge it.</p>
+<h3>Can it make PDFs and diagrams?</h3>
+<p>Yes, if your agent can create those files. For a small change it answers in the chat instead.</p>
+<h3>Does it work across several repositories?</h3>
+<p>Yes, if your agent can read them. It says which ones it couldn&#x27;t reach.</p>
 <h2>Goes well with</h2>
 <ul class="list">
 <li><a href="../pr-review/">pr-review</a><span>Reviews a pull request for real bugs, with proof and a fix</span></li>
-<li><a href="../flow-explainer/">flow-explainer</a><span>Explains how a system works through its major flows</span></li>
+<li><a href="../system-design/">system-design</a><span>Writes a 1 to 2 page system design, RFC or ADR</span></li>
 <li><a href="../merge-check/">merge-check</a><span>Gives a go or no-go before you merge and deploy</span></li>
 </ul>
 <p style="margin-top:22px"><a href="https://github.com/asimk1308/senior-staff-engineer-skills/blob/main/skills/pr-explainer/SKILL.md">Read the full pr-explainer skill on GitHub</a></p>

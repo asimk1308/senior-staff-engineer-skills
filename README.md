@@ -55,14 +55,14 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
-| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Explains how a system works through its major flows, functional and technical, with both ends of every link checked | "How does this system work?" |
+| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Explains how a whole system works through its major flows, with both ends of every link checked | "How does this system work?" |
 | Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
 | Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
+| Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains a PR or feature end to end, once in plain words and once for reviewers | "Explain this PR to me and my product manager" |
 | Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
-| Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains what a PR changes in user and system flows, before and after, and where its description is wrong | "Explain this PR" |
 | Ship | [merge-check](skills/merge-check/SKILL.md) | Go or no-go on migrations, rollback, config and security exposure | "Is this safe to deploy?" |
 | Run | [debug-root-cause](skills/debug-root-cause/SKILL.md) | Reproduces a bug, proves the cause, then fixes it | "Why does this fail only in prod?" |
 | Run | [performance-tuning](skills/performance-tuning/SKILL.md) | Finds the bottleneck and proves the smallest fix | "Why is this endpoint slow?" |
@@ -158,14 +158,15 @@ Pick one way to install, or every skill shows up twice.
 
 ```mermaid
 flowchart LR
-  M[flow-explainer] --> A[system-design] --> B[design-review]
+  N[flow-explainer] --> A[system-design] --> B[design-review]
   B --> C[migration-plan]
   B --> D[story-splitter]
   C --> D
   D --> E[Write code]
   E --> F[simplify-code]
-  F --> N[pr-explainer]
-  N --> G[pr-review]
+  F --> G[pr-review]
+  F --> M[pr-explainer]
+  M --> G
   G --> H[merge-check]
   H --> I[Running in production]
   I --> J[debug-root-cause]
@@ -199,6 +200,8 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 **What makes these staff engineer skills?** They cover work that goes beyond one pull request: choosing a design, planning a migration, deciding if a release is safe, and learning from an outage.
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
+
+**Is there a skill that explains a pull request?** Yes, `pr-explainer`. It follows the change through the real code, across services, and explains it twice: in plain words, and in detail for reviewers. It also lists what the description claims but the code doesn't do.
 
 **Can I use them for code review only?** Yes. The plugin installs all twelve, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 

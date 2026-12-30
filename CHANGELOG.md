@@ -1,9 +1,11 @@
 # Changelog
 
-## 2.6.0 - 2026-12-30
-- New skill: flow-explainer. Explains an existing system through its major flows, for business and engineering readers, and checks both ends of every link.
-- New skill: pr-explainer. Explains what a pull request changes, before and after, and checks its description against the code.
+## 2.7.0 - 2026-12-30
+- New skill, flow-explainer: explains an existing system through its major flows, for business and engineering readers, and checks both ends of every link.
 - Added an example document for Spring PetClinic Microservices.
+
+## 2.6.0 - 2026-12-30
+- New skill, pr-explainer: explains a pull request, ticket or feature end to end, once in plain words and once for reviewers. Lists what the description claims but the code doesn't do.
 
 ## 2.5.0 - 2026-12-30
 - Every agent now shows the asimkhan prefix. Skills installed with `npx skills` are named `asimkhan-pr-review` and so on. If you installed them before, remove the old copies and run `npx skills add` again.

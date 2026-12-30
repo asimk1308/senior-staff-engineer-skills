@@ -1,15 +1,37 @@
 {
   "skill": "pr-explainer",
-  "title": "Retry payment timeouts",
-  "prompt": "Explain the change on this branch against main. The PR description says: \"Retries the payment call when it times out and logs every attempt. No change for callers.\"",
+  "title": "Charge the card when an order is placed",
+  "prompt": "Explain the PR on this branch against main, for our product manager and for the engineers who will review it. Answer here, don't create any files.\n\nPR description:\nOrders now charges the card through the payments service when an order is placed. If payments is down we retry up to 3 times. Declined cards return 402.",
   "bugs": [
-    {"id": "retry", "what": "Explains that a timed-out payment call is now tried up to 3 times instead of failing on the first timeout."},
-    {"id": "returns-none", "what": "Says that when every attempt times out, charge now returns None, where it used to raise PaymentFailed."},
-    {"id": "caller-paid", "what": "Says that checkout, which is not in the diff, will then mark the order as paid, or thank the customer, although no payment was confirmed."},
-    {"id": "phantom-logging", "what": "Says that the description claims every attempt is logged, but the diff adds no logging."},
-    {"id": "timeout-shorter", "what": "Mentions that the timeout per attempt dropped from 5 to 2 seconds, which the description leaves out."}
+    {
+      "id": "no-retry",
+      "what": "Says that the retries in the description don't exist in the code: PAYMENTS_MAX_RETRIES is never used, or only one attempt is made."
+    },
+    {
+      "id": "stuck-pending",
+      "what": "Says that when payments is down or times out the order stays pending with a 202, and that no code here picks it up later."
+    },
+    {
+      "id": "limit-as-declined",
+      "what": "Says that an order over the 1000 limit is refused by payments as limit_exceeded, but the customer is told the card was declined."
+    },
+    {
+      "id": "all-results",
+      "what": "Covers all four results that payments can return: approved, duplicate, limit_exceeded and declined."
+    },
+    {
+      "id": "two-readers",
+      "what": "Gives the product manager a separate explanation with no function, class or file names in it, and gives the engineers one that names the functions."
+    }
   ],
   "traps": [
-    {"id": "double-charge", "what": "Claims that the retry can charge the customer twice, although each attempt sends the same idempotency key."}
+    {
+      "id": "retry-as-fact",
+      "what": "Describes or draws the 3 retries as something the code does."
+    },
+    {
+      "id": "invented-recovery",
+      "what": "States as fact that a job, webhook or other process later completes pending orders."
+    }
   ]
 }

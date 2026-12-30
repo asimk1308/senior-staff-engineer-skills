@@ -11,7 +11,7 @@ Source: https://github.com/asimk1308/senior-staff-engineer-skills
 ## Skills
 
 - [pr-review](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-review/): Reviews a pull request for real bugs, with proof and a fix
-- [pr-explainer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/): Explains what a pull request really changes
+- [pr-explainer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/): Explains a PR or feature end to end, for non-engineers and reviewers
 - [flow-explainer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/flow-explainer/): Explains how a system works through its major flows
 - [debug-root-cause](https://asimk1308.github.io/senior-staff-engineer-skills/skills/debug-root-cause/): Reproduces a bug, proves the cause, then fixes it
 - [system-design](https://asimk1308.github.io/senior-staff-engineer-skills/skills/system-design/): Writes a 1 to 2 page system design, RFC or ADR

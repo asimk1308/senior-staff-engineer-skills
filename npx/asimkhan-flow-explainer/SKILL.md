@@ -1,10 +1,10 @@
 ---
 name: asimkhan-flow-explainer
-description: "Explains how an existing system works through its 3 to 7 major flows, in one short functional and technical document: what the business gets, which code runs, where data goes and what happens on failure. Proves both ends of every link between services, queues and tables. Use whenever the user is new to a codebase, inherits a system, asks how does this work, what happens when a user does X, or wants an onboarding doc, architecture overview, data flow or sequence diagram. Works with any language. Not for one PR (asimkhan-pr-explainer) or for judging a design (asimkhan-design-review)."
+description: "Explains how an existing system works through its 3 to 7 major flows, in one short functional and technical document: what the business gets, which code runs, where data goes and what happens on failure. Proves both ends of every link between services, queues and tables. Use whenever the user is new to a codebase, inherits a system, asks how does this work, what happens when a user does X, or wants an onboarding doc, architecture overview, data flow or sequence diagram. Works with any language. Not for one PR or feature (asimkhan-pr-explainer) or for judging a design (asimkhan-design-review)."
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Flow explainer
