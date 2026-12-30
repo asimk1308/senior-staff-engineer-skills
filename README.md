@@ -9,7 +9,7 @@ Ten skills that make your AI coding agent work like a senior engineer: code revi
 - "Is this migration safe to deploy?" uses `merge-check` and gives a go or no-go.
 - "Kafka or polling for order updates?" uses `system-design` and compares two real options.
 
-The right skill loads by itself. You can also run one by name, such as `/asim-khan:pr-review`.
+The right skill loads by itself. You can also run one by name, such as `/asimkhan:pr-review`.
 
 ## If something goes wrong
 
