@@ -3,6 +3,7 @@ name: debug-root-cause
 description: "Finds the real cause of a bug, failing test, crash or production error in any language, proves it, then makes the smallest fix. Reproduces first, tests one idea at a time and never patches the symptom. Use whenever the user shares an error, stack trace, log or wrong result, or says debug this, why is this failing, it works locally but not in prod, or it fails sometimes. Not for something that is only slow (performance-tuning) or for writing up an outage (incident-postmortem)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

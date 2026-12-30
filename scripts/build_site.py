@@ -71,7 +71,7 @@ CODEX = f"codex plugin marketplace add {SLUG}\ncodex plugin add asimkhan@asimk13
 
 
 def install(name=None):
-    pick = f" --skill {name}" if name else ""
+    pick = f" --skill asimkhan-{name}" if name else ""
     return f"""<h2>Install {'it' if name else 'them'}</h2>
 <p>In Claude Code, install all ten as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:{name or 'pr-review'}</code>:</p>
 <pre><code>{PLUGIN}</code></pre>
@@ -79,7 +79,7 @@ def install(name=None):
 <pre><code>{COPILOT}</code></pre>
 <p>In Codex:</p>
 <pre><code>{CODEX}</code></pre>
-<p>For Cursor, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills keep their short names:</p>
+<p>For Cursor, Gemini CLI and other agents that read <code>SKILL.md</code>, use the skills CLI. Skills carry the same prefix, for example <code>asimkhan-{name or 'pr-review'}</code>:</p>
 <pre><code>npx skills add {SLUG}{pick}</code></pre>
 <p>Pick one way to install, or every skill shows up twice.</p>"""
 

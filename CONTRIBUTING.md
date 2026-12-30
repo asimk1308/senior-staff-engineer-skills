@@ -11,6 +11,6 @@ Open an issue with the skill name, your agent, the prompt, what you got and what
 5. Add the skill to the table in `README.md`.
 6. Add a test case in `evals/cases/`. Don't reuse its example inside the skill.
 7. Credit adapted work in `THIRD_PARTY_NOTICES.md`.
-8. Run `python3 scripts/validate.py`.
+8. Run `python3 scripts/build_npx.py`, then `python3 scripts/validate.py`.
 
 In the pull request, show one real prompt with the result before and after your change. Keep it to one skill per pull request.

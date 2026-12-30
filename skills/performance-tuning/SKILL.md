@@ -3,6 +3,7 @@ name: performance-tuning
 description: "Finds why something is slow or can't take the load, and gives the smallest fix with proof. Works with any language, runtime and database. Covers APIs and services, slow queries, connection pools, caches, queues, memory, concurrency, batch jobs and multi-tenant load, plus web page speed. Use when the user mentions slow, latency, p99, timeout, high CPU or memory, slow query, N+1, pool exhausted, a job that takes hours, a load test, scaling or a performance review, or shares a trace, query plan, profile, thread dump or metrics. Not for wrong results or errors (debug-root-cause) or general PR review (pr-review)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.3.1"
 ---

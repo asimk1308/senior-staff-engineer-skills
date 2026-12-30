@@ -3,6 +3,7 @@ name: merge-check
 description: "Go or no-go check on whether a change is safe to merge and deploy: security exposure, database migrations on any database, multi-tenant rollout, config and flag changes, deploy order, rollback, alerts. Use whenever the user asks \"can I merge this\", \"is this safe to deploy\", \"what could go wrong in prod\", or shares a migration, config change or release plan. Works with any language or stack. Not a code review (pr-review)."
 license: MIT
 metadata:
+  internal: true
   author: asimk1308
   version: "2.2.0"
 ---

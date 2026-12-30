@@ -35,7 +35,7 @@ codex plugin marketplace add asimk1308/senior-staff-engineer-skills
 codex plugin add asimkhan@asimk1308-skills
 ```
 
-**Cursor, Gemini CLI and other agents:** use the `skills` CLI. Skills keep their short names, for example `pr-review`.
+**Cursor, Gemini CLI and other agents:** use the `skills` CLI. Skills carry the same prefix, for example `asimkhan-pr-review`.
 
 ```bash
 npx skills add asimk1308/senior-staff-engineer-skills
@@ -88,7 +88,7 @@ A retry after a timeout sends the invoice twice.
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Plugin skills carry my name as a prefix, for example `/asimkhan:pr-review`, so they never clash with other skills. With `npx skills` they keep their short names. Pick one way to install, or every skill shows up twice.
+Plugin skills carry my name as a prefix, for example `/asimkhan:pr-review`, so they never clash with other skills. With `npx skills` the prefix is part of the name: `asimkhan-pr-review`. Pick one way to install, or every skill shows up twice.
 
 ### GitHub Copilot plugin
 
@@ -106,8 +106,8 @@ VS Code without the CLI: run **Chat: Install Plugin From Source** from the Comma
 The [`skills` CLI](https://github.com/vercel-labs/skills) finds your agent and copies the files.
 
 ```bash
-npx skills add asimk1308/senior-staff-engineer-skills --list               # see what's inside
-npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review    # install one
+npx skills add asimk1308/senior-staff-engineer-skills --list                        # see what's inside
+npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review    # install one
 ```
 
 ### Codex plugin
@@ -122,14 +122,14 @@ codex plugin add asimkhan@asimk1308-skills
 ```bash
 git clone https://github.com/asimk1308/senior-staff-engineer-skills.git
 mkdir -p ~/.claude/skills
-cp -r senior-staff-engineer-skills/skills/pr-review ~/.claude/skills/
+cp -r senior-staff-engineer-skills/npx/asimkhan-pr-review ~/.claude/skills/
 ```
 
 For other agents, copy the folder into the skills directory your agent reads.
 
 ### Claude app
 
-Zip one skill folder and upload it as a custom skill in the app's settings.
+Zip one skill folder from `npx/` and upload it as a custom skill in the app's settings.
 
 ## How the skills work together
 
@@ -176,7 +176,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
 
-**Can I use them for code review only?** Yes. Install one skill with `npx skills add asimk1308/senior-staff-engineer-skills --skill pr-review`.
+**Can I use them for code review only?** Yes. Install one skill with `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 
