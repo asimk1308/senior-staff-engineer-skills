@@ -73,7 +73,7 @@ CODEX = f"codex plugin marketplace add {SLUG}\ncodex plugin add asimkhan@asimk13
 def install(name=None):
     pick = f" --skill asimkhan-{name}" if name else ""
     return f"""<h2>Install {'it' if name else 'them'}</h2>
-<p>In Claude Code, install all eleven as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:{name or 'pr-review'}</code>:</p>
+<p>In Claude Code, install all twelve as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:{name or 'pr-review'}</code>:</p>
 <pre><code>{PLUGIN}</code></pre>
 <p>In GitHub Copilot, install the same plugin. VS Code shows the same names and finds plugins you install with the Copilot CLI:</p>
 <pre><code>{COPILOT}</code></pre>
@@ -121,7 +121,7 @@ def build():
 <pre><code>{CODEX}</code></pre>
 <p>Other agents:</p>
 <pre><code>npx skills add {SLUG}</code></pre>
-<h2>The eleven skills</h2>
+<h2>The twelve skills</h2>
 <ul class="list">
 {rows}
 </ul>

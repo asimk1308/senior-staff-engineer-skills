@@ -1,6 +1,6 @@
 # Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Make your AI coding agent work like a senior engineer.** Eleven free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Twelve free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -55,6 +55,7 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
+| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Explains how a whole system works through its major flows, with both ends of every link checked | "How does this system work?" |
 | Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
@@ -82,6 +83,8 @@ A retry after a timeout sends the invoice twice.
    Test: time out the first call, retry, expect one invoice at the gateway
 ```
 
+To see a full `flow-explainer` document, read the [Spring PetClinic example](examples/flow-explainer-petclinic.md).
+
 ## Install
 
 ### Claude Code plugin
@@ -91,7 +94,7 @@ A retry after a timeout sends the invoice twice.
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Restart Claude Code, then type `/asimkhan` to see all eleven.
+Restart Claude Code, then type `/asimkhan` to see all twelve.
 
 ### GitHub Copilot plugin
 
@@ -155,7 +158,7 @@ Pick one way to install, or every skill shows up twice.
 
 ```mermaid
 flowchart LR
-  A[system-design] --> B[design-review]
+  N[flow-explainer] --> A[system-design] --> B[design-review]
   B --> C[migration-plan]
   B --> D[story-splitter]
   C --> D
@@ -200,7 +203,7 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a skill that explains a pull request?** Yes, `pr-explainer`. It follows the change through the real code, across services, and explains it twice: in plain words, and in detail for reviewers. It also lists what the description claims but the code doesn't do.
 
-**Can I use them for code review only?** Yes. The plugin installs all eleven, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Can I use them for code review only?** Yes. The plugin installs all twelve, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 

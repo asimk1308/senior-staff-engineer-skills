@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0 - 2026-12-30
+- New skill, flow-explainer: explains an existing system through its major flows, for business and engineering readers, and checks both ends of every link.
+- Added an example document for Spring PetClinic Microservices.
+
 ## 2.6.0 - 2026-12-30
 - New skill, pr-explainer: explains a pull request, ticket or feature end to end, once in plain words and once for reviewers. Lists what the description claims but the code doesn't do.
 

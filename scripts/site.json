@@ -3,8 +3,8 @@
   "home": {
     "title": "Claude Code Skills for Software Engineers: Free, Any Language",
     "h1": "Make your AI coding agent work like a senior engineer",
-    "meta": "Eleven free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
-    "answer": "Software Engineering Skills is a free, open source set of eleven agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
+    "meta": "Twelve free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
+    "answer": "Software Engineering Skills is a free, open source set of twelve agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
     "who": [
       "New engineers who want the review a good senior would give.",
       "Developers who build features every day and want fewer surprises.",
@@ -103,6 +103,39 @@
         "pr-review",
         "system-design",
         "merge-check"
+      ]
+    },
+    "flow-explainer": {
+      "title": "Claude Code Skill to Understand a Codebase: flow-explainer",
+      "h1": "A Claude Code skill for understanding an existing codebase",
+      "meta": "Free skill for Claude Code, Codex and Cursor. Explains an existing system through its major flows, functional and technical, with every link proven.",
+      "short": "Explains how a system works through its major flows",
+      "answer": "flow-explainer is a free agent skill that explains an existing system through its 3 to 7 major flows. It writes one short document for business and engineering readers, and checks both ends of every link between services, queues and tables.",
+      "does": [
+        "Picks the flows that matter most and leaves out the rest.",
+        "Shows what the user gets, which code runs, where data goes and what happens on failure.",
+        "Marks what is confirmed, inferred or unknown, with file and line.",
+        "Finds links that only look real, such as a message nobody listens to."
+      ],
+      "say": [
+        "How does this system work?",
+        "What happens when a customer places an order?",
+        "Write an onboarding doc for this repo"
+      ],
+      "faq": [
+        [
+          "How do I understand a large codebase quickly?",
+          "Follow a few real requests from start to finish instead of reading folder by folder. This skill picks those flows and traces them for you."
+        ],
+        [
+          "Does it draw diagrams?",
+          "Yes, in Mermaid, so they show up on GitHub. It draws only links it found in the code, and marks unconfirmed ones."
+        ]
+      ],
+      "related": [
+        "pr-explainer",
+        "design-review",
+        "migration-plan"
       ]
     },
     "debug-root-cause": {
