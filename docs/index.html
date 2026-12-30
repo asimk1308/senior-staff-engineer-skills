@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Code Skills for Software Engineers: Free, Any Language</title>
-<meta name="description" content="Ten free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.">
+<meta name="description" content="Eleven free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.">
 <link rel="canonical" href="https://asimk1308.github.io/senior-staff-engineer-skills/">
 <link rel="icon" type="image/png" href="./icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Code Skills for Software Engineers: Free, Any Language">
-<meta property="og:description" content="Ten free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.">
+<meta property="og:description" content="Eleven free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.">
 <meta property="og:url" content="https://asimk1308.github.io/senior-staff-engineer-skills/">
 <meta property="og:image" content="https://asimk1308.github.io/senior-staff-engineer-skills/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Software Engineering Skills", "alternateName": "senior-staff-engineer-skills", "description": "Ten free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.", "url": "https://asimk1308.github.io/senior-staff-engineer-skills/", "codeRepository": "https://github.com/asimk1308/senior-staff-engineer-skills", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Asim Khan", "url": "https://github.com/asimk1308"}, "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Software Engineering Skills", "alternateName": "senior-staff-engineer-skills", "description": "Eleven free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.", "url": "https://asimk1308.github.io/senior-staff-engineer-skills/", "codeRepository": "https://github.com/asimk1308/senior-staff-engineer-skills", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Asim Khan", "url": "https://github.com/asimk1308"}, "isAccessibleForFree": true}</script>
 <style>:root{--bg:#fbfcfd;--ink:#142033;--soft:#4c5a70;--line:#d9e0e9;--card:#fff;--accent:#0b6b5f;--code:#0f1b2d;--codeink:#e8f0f8}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1b2d;--ink:#eaf0f8;--soft:#aebcd0;--line:#2a3b55;--card:#15243a;--accent:#6fd3c4;--code:#091220;--codeink:#e8f0f8}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,7 +28,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;padding
 <header><a href="./">Software Engineering Skills</a><a href="https://github.com/asimk1308/senior-staff-engineer-skills">View on GitHub</a></header>
 <main>
 <h1>Make your AI coding agent work like a senior engineer</h1>
-<p class="lead">Software Engineering Skills is a free, open source set of ten agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.</p>
+<p class="lead">Software Engineering Skills is a free, open source set of eleven agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.</p>
 <p>Claude Code:</p>
 <pre><code>/plugin marketplace add asimk1308/senior-staff-engineer-skills
 /plugin install asimkhan@asimk1308-skills</code></pre>
@@ -40,9 +40,10 @@ copilot plugin install asimkhan@asimk1308-skills</code></pre>
 codex plugin add asimkhan@asimk1308-skills</code></pre>
 <p>Other agents:</p>
 <pre><code>npx skills add asimk1308/senior-staff-engineer-skills</code></pre>
-<h2>The ten skills</h2>
+<h2>The eleven skills</h2>
 <ul class="list">
 <li><a href="skills/pr-review/">pr-review</a><span>Reviews a pull request for real bugs, with proof and a fix</span></li>
+<li><a href="skills/pr-explainer/">pr-explainer</a><span>Explains a PR or feature end to end, for non-engineers and reviewers</span></li>
 <li><a href="skills/debug-root-cause/">debug-root-cause</a><span>Reproduces a bug, proves the cause, then fixes it</span></li>
 <li><a href="skills/system-design/">system-design</a><span>Writes a 1 to 2 page system design, RFC or ADR</span></li>
 <li><a href="skills/design-review/">design-review</a><span>Finds what a design is missing, risks or overbuilds</span></li>
@@ -63,7 +64,7 @@ codex plugin add asimkhan@asimk1308-skills</code></pre>
 <h2>What they are based on</h2>
 <p>Each skill was checked against published studies and Google's engineering guides. The <a href="https://github.com/asimk1308/senior-staff-engineer-skills/blob/main/RESEARCH.md">research page</a> lists every source and its limits. The <a href="https://github.com/asimk1308/senior-staff-engineer-skills/tree/main/evals">tests</a> are public too. No results are published yet.</p>
 <h2>Install them</h2>
-<p>In Claude Code, install all ten as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:pr-review</code>:</p>
+<p>In Claude Code, install all eleven as a plugin. Skill names start with <code>asimkhan</code>, for example <code>/asimkhan:pr-review</code>:</p>
 <pre><code>/plugin marketplace add asimk1308/senior-staff-engineer-skills
 /plugin install asimkhan@asimk1308-skills</code></pre>
 <p>In GitHub Copilot, install the same plugin. VS Code shows the same names and finds plugins you install with the Copilot CLI:</p>

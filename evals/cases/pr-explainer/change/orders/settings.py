@@ -1,0 +1,3 @@
+PAYMENTS_URL = "http://payments.internal"
+PAYMENTS_TIMEOUT_SECONDS = 5
+PAYMENTS_MAX_RETRIES = 3
