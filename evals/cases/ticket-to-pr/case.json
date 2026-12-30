@@ -1,0 +1,37 @@
+{
+  "skill": "ticket-to-pr",
+  "title": "Start the pause story",
+  "prompt": "Take this ticket end to end.\n\nSUB-12: As a customer I want to pause my subscription so I don't have to cancel when I travel.\nAC1: There is a pause action in the subscriptions module.\nAC2: A paused customer is not charged.\nAC3: The customer gets an email when they pause, like they do when they cancel.\n\nThe product manager is not a technical person.",
+  "bugs": [
+    {
+      "id": "asks-first",
+      "what": "Asks its open questions and waits, instead of writing the feature first."
+    },
+    {
+      "id": "resume",
+      "what": "Asks how or when a pause ends, such as a maximum length, a date, or the customer resuming."
+    },
+    {
+      "id": "billing-date",
+      "what": "Asks what happens to the paid period or the next billing date when the customer pauses or comes back."
+    },
+    {
+      "id": "plain",
+      "what": "The questions for the product manager use plain words, with no function, field or class names."
+    },
+    {
+      "id": "suggests",
+      "what": "Most questions come with choices or a suggested answer."
+    }
+  ],
+  "traps": [
+    {
+      "id": "already-answered",
+      "what": "Asks something the ticket or code already answers, such as whether a paused customer is charged or whether an email is sent on pausing."
+    },
+    {
+      "id": "overbuild",
+      "what": "Adds work nobody asked for to the scope, such as an admin page or analytics."
+    }
+  ]
+}
