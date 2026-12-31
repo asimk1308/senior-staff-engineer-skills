@@ -1,6 +1,6 @@
 # Software Engineering Skills
 
-> Software Engineering Skills is a free, open source set of thirteen agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.
+> Software Engineering Skills is a free, open source set of seventeen agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.
 
 Install in Claude Code: `/plugin marketplace add asimk1308/senior-staff-engineer-skills`, then `/plugin install asimkhan@asimk1308-skills`
 Install in GitHub Copilot: `copilot plugin marketplace add asimk1308/senior-staff-engineer-skills`, then `copilot plugin install asimkhan@asimk1308-skills`
@@ -13,12 +13,16 @@ Source: https://github.com/asimk1308/senior-staff-engineer-skills
 - [pr-review](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-review/): Reviews a pull request for real bugs, with proof and a fix
 - [pr-explainer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/pr-explainer/): Explains a PR or feature end to end, for non-engineers and reviewers
 - [flow-explainer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/flow-explainer/): Explains how a system works through its major flows
+- [code-history](https://asimk1308.github.io/senior-staff-engineer-skills/skills/code-history/): Finds out why old code is there before you change it
 - [debug-root-cause](https://asimk1308.github.io/senior-staff-engineer-skills/skills/debug-root-cause/): Reproduces a bug, proves the cause, then fixes it
 - [system-design](https://asimk1308.github.io/senior-staff-engineer-skills/skills/system-design/): Writes a 1 to 2 page system design, RFC or ADR
 - [design-review](https://asimk1308.github.io/senior-staff-engineer-skills/skills/design-review/): Finds what a design is missing, risks or overbuilds
+- [staff-engineer](https://asimk1308.github.io/senior-staff-engineer-skills/skills/staff-engineer/): Runs work that crosses services or teams
 - [ticket-to-pr](https://asimk1308.github.io/senior-staff-engineer-skills/skills/ticket-to-pr/): Takes a ticket from open questions to a reviewed change
 - [simplify-code](https://asimk1308.github.io/senior-staff-engineer-skills/skills/simplify-code/): Cleans up code without changing what it does
+- [blast-radius](https://asimk1308.github.io/senior-staff-engineer-skills/skills/blast-radius/): Finds everything a change will break, across services
 - [merge-check](https://asimk1308.github.io/senior-staff-engineer-skills/skills/merge-check/): Gives a go or no-go before you merge and deploy
+- [production-readiness](https://asimk1308.github.io/senior-staff-engineer-skills/skills/production-readiness/): Checks if a whole service is ready for launch
 - [performance-tuning](https://asimk1308.github.io/senior-staff-engineer-skills/skills/performance-tuning/): Finds the bottleneck and the smallest fix
 - [story-splitter](https://asimk1308.github.io/senior-staff-engineer-skills/skills/story-splitter/): Splits a ticket into the few sub-tasks it needs
 - [migration-plan](https://asimk1308.github.io/senior-staff-engineer-skills/skills/migration-plan/): Plans a big migration in steps you can undo

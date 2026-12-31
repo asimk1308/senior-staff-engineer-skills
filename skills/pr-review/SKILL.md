@@ -1,11 +1,11 @@
 ---
 name: pr-review
-description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for a second full read. For release safety, use merge-check."
+description: "Staff-level code review of a pull request, branch or diff in any programming language. Detects the language and framework and checks for their own traps. Finds real bugs, weak tests and scope creep, and gives file, line, proof and fix. Read-only: never comments on, approves or changes the PR. Use whenever a PR link, branch or diff is shared with a request to review, check or look it over, even casually. Say \"deep\" for a second full read, or \"coach\" for comments that teach the author. For release safety, use merge-check."
 license: MIT
 metadata:
   internal: true
   author: asimk1308
-  version: "2.3.1"
+  version: "2.10.0"
 ---
 
 # Code review
@@ -84,6 +84,8 @@ AI reviewers often call correct code wrong. For each finding, quote the requirem
 Any 🔴 is **REQUEST CHANGES**. Otherwise any 🟠 is **APPROVE WITH REQUIRED FIXES**. Otherwise **APPROVE**. Use **NEEDS INFO** only if you can't judge without it.
 
 ## 5. Report
+**Coach only:** if the user says "coach", or wants to help the author learn, read [references/coaching.md](references/coaching.md) and use its format for the findings.
+
 Short, plain sentences. Leave out empty sections. One problem is one finding, with every location listed.
 
 ```

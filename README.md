@@ -1,6 +1,6 @@
 # Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Make your AI coding agent work like a senior engineer.** Thirteen free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Seventeen free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -56,15 +56,19 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
 | Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Documents how a whole system works, in one repo or many, for business and engineering readers, with both ends of every link checked | "How does this system work?" |
+| Understand | [code-history](skills/code-history/SKILL.md) | Finds out why old code is there before you change it, and says when nobody wrote it down | "Can I delete this sleep?" |
 | Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
-| Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
+| Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds, and runs a pre-mortem | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
 | Plan | [story-splitter](skills/story-splitter/SKILL.md) | Splits a Jira story or ticket into the few mergeable sub-tasks it needs | "Break down this ticket" |
 | Whole ticket | [ticket-to-pr](skills/ticket-to-pr/SKILL.md) | Takes a ticket from open questions to a reviewed, merge-ready change, using the other skills in order | "Take this ticket end to end" |
+| Across teams | [staff-engineer](skills/staff-engineer/SKILL.md) | Runs work that crosses services or teams, using the other skills in order | "Lead this change, several teams depend on it" |
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
 | Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains a PR or feature end to end, once in plain words and once for reviewers | "Explain this PR to me and my product manager" |
-| Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
+| Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix. Say "coach" for comments that teach | "Review this PR" |
+| Ship | [blast-radius](skills/blast-radius/SKILL.md) | Finds every consumer a change affects, across services, and gives a safe order | "What will this rename break?" |
 | Ship | [merge-check](skills/merge-check/SKILL.md) | Go or no-go on migrations, rollback, config and security exposure | "Is this safe to deploy?" |
+| Ship | [production-readiness](skills/production-readiness/SKILL.md) | Go or no-go for a whole service before launch or a traffic jump | "Are we ready to launch?" |
 | Run | [debug-root-cause](skills/debug-root-cause/SKILL.md) | Reproduces a bug, proves the cause, then fixes it | "Why does this fail only in prod?" |
 | Run | [performance-tuning](skills/performance-tuning/SKILL.md) | Finds the bottleneck and proves the smallest fix | "Why is this endpoint slow?" |
 | Learn | [incident-postmortem](skills/incident-postmortem/SKILL.md) | Turns incident notes into a short blameless postmortem | "Write the postmortem for this outage" |
@@ -95,7 +99,7 @@ To see a full `flow-explainer` document, read the [Spring PetClinic example](exa
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Restart Claude Code, then type `/asimkhan` to see all thirteen.
+Restart Claude Code, then type `/asimkhan` to see all seventeen.
 
 ### GitHub Copilot plugin
 
@@ -164,18 +168,27 @@ flowchart LR
   B --> D[story-splitter]
   C --> D
   D --> E[Write code]
+  P[code-history] --> E
   E --> F[simplify-code]
   F --> G[pr-review]
   F --> M[pr-explainer]
   M --> G
+  G --> O[blast-radius]
   G --> H[merge-check]
+  O --> H
   H --> I[Running in production]
+  Q[production-readiness] --> I
   I --> J[debug-root-cause]
   I --> K[performance-tuning]
   J --> L[incident-postmortem]
 ```
 
-To run the whole path for one ticket, use `ticket-to-pr`. It asks the product manager's questions first, picks a flow by the size of the work, and stops for your approval on a big design.
+Two skills run the others for you:
+
+- **`ticket-to-pr`, the senior engineer's path:** one ticket, one team.
+- **`staff-engineer`, the staff engineer's path:** work that needs several services or teams to move together.
+
+`ticket-to-pr` asks the product manager's questions first, picks a flow by the size of the work, and stops for your approval on a big design.
 
 Each one also works alone. They hand over to each other, so `pr-review` leaves release safety to `merge-check` instead of half doing it.
 
@@ -210,7 +223,11 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a skill that does a whole ticket?** Yes, `ticket-to-pr`. It asks the open questions first, in words a product manager can answer, then designs, splits, builds, simplifies and reviews as the size needs. It never commits, pushes or opens a pull request unless you ask.
 
-**Can I use them for code review only?** Yes. The plugin installs all thirteen, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Is there a skill that finds breaking changes?** Yes, `blast-radius`. It finds what reads the field, endpoint, event or column you are changing, says what fails and what goes silently wrong, and lists the places it couldn't search.
+
+**Is there a skill for staff engineers?** Yes, `staff-engineer`. It finds who a change affects and who must agree, picks the right skills, writes a one page brief and stops for your approval before any code.
+
+**Can I use them for code review only?** Yes. The plugin installs all seventeen, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 

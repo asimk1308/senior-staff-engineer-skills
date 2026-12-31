@@ -1,0 +1,12 @@
+name: tickets
+instances: 6
+consumer:
+  topic: payment.completed
+  threads: 20
+alerts:
+  - name: high-cpu
+    when: cpu > 85% for 10m
+    notify: tickets-oncall
+  - name: instance-down
+    when: healthy_instances < 6 for 5m
+    notify: tickets-oncall

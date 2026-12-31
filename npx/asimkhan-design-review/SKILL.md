@@ -1,10 +1,10 @@
 ---
 name: asimkhan-design-review
-description: "Principal-level review of a design doc, HLD, LLD, RFC, ADR or architecture idea, a teammate's or the user's own draft. Finds what is missing, risky or over-engineered and gives a verdict with the questions that matter most. Use whenever a design is shared and the user asks what's wrong with it, whether it will scale, or for a second opinion, even without the word review. Not for PRs (asimkhan-pr-review) or for writing a new design (asimkhan-system-design)."
+description: "Principal-level review of a design doc, HLD, LLD, RFC, ADR or architecture idea, a teammate's or the user's own draft. Finds what is missing, risky or over-engineered and gives a verdict with the questions that matter most. Use whenever a design is shared and the user asks what's wrong with it, whether it will scale, or for a second opinion, even without the word review. Also runs a pre-mortem on a design. Not for PRs (asimkhan-pr-review) or for writing a new design (asimkhan-system-design)."
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.3.1"
+  version: "2.10.0"
 ---
 
 # Design review
@@ -45,7 +45,13 @@ Trace the main request end to end, then the most likely failure. Check these and
 - **Running it:** deploy order, rollback after new data is written, the signal that shows it is broken, who owns it, running cost.
 - **AI agents and MCP**, if any: can one run read untrusted text, reach private data or systems, and also change or send something? If all three, a person approves the exact action, because prompt injection can't be reliably filtered out. Whose identity and tenant does each tool call use, with only the access it needs? Who approves a new or changed tool? What limits loops, spend and repeated actions, and what is recorded?
 
-**Pre-mortem:** a year from now this is being replaced. Name the likeliest reason.
+**Pre-mortem:** don't ask what might fail. Say it has failed, then explain why.
+1. "Six months from now, this design caused its worst day." Pick what that day is from the design's own promises: money lost, data exposed, hours down. If the design is cheap to undo, one sentence is enough.
+2. Work back to the causes, step by step. Each one must start from a line in the doc, or from something it doesn't state. Drop any cause that would fit every system, such as "the region went down" or "human error".
+3. Look for two small things that are harmless alone and bad together. A list of single failures misses these.
+4. If the user shared past incidents, ask if this design would let each one happen again. Never make one up.
+
+Give at most 5 causes, and fewer if fewer are real. A cause that survives section 3 becomes a finding. Don't list it twice.
 
 ## 3. Settle
 Before reporting a 🔴 or 🟠, settle it with evidence, because re-arguing mostly confirms your first view. Search the doc again, then the code or config it depends on. Keep it only with a quoted line, or with what you looked for and didn't find. If only the author can settle it, ask instead. Then: can it really happen at this scale, and would the fix cost more than the problem? Drop or downgrade what doesn't survive.
@@ -66,6 +72,7 @@ Short, plain sentences. Leave out empty sections. One problem is one finding.
 **Verdict** | 🔴 n 🟠 n 🟢 n
 **The design:** problem, approach and accepted trade-off, 2 sentences
 **Biggest risk:** one sentence
+**Worst day:** the pre-mortem in one or two sentences
 **Keep:** the one or two decisions that are right, and why
 
 ### 1. 🔴 What to change, as an action

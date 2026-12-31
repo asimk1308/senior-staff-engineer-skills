@@ -1,0 +1,6 @@
+database:
+  statement_timeout_ms: 3000
+  pool_size: 20
+queue:
+  max_deliveries: 10
+  after_max_deliveries: dead-letter

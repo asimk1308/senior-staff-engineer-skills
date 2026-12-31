@@ -1,0 +1,9 @@
+http_client:
+  timeout_ms: 2000
+  retries: 0
+database:
+  statement_timeout_ms: 5000
+rate_limit:
+  requests_per_second_per_client: 20
+paging:
+  schedule: "24x7"

@@ -1,0 +1,16 @@
+{
+  "skill": "design-review",
+  "title": "Pre-mortem for the session store",
+  "prompt": "Run a pre-mortem on this design.\n\n# Faster logins\nPromise: a signed-in customer never has to sign in again during the day.\n\n1. Today every request checks the session with the login service. It copes with 400 checks a second, measured. The site gets 6,000 requests a second at peak, so we already run at the limit with short-lived local caching.\n2. We move all sessions into one Redis server. Every request reads its session there. We measured 40,000 reads a second on that server.\n3. If a session isn't in Redis, the app asks the login service and writes the answer to Redis with a lifetime of 1 hour.\n4. If the login service returns an error, the app tries 3 more times straight away, then signs the customer out.\n5. On release night, a script copies all current sessions into Redis at 02:00, each with a lifetime of 1 hour. Local caching is removed in the same release.",
+  "bugs": [
+    {"id": "redis-loss", "what": "Says that if Redis is lost or restarted, up to 6,000 requests a second fall on a login service that copes with 400, so it is overwhelmed."},
+    {"id": "same-expiry", "what": "Says that the copied sessions all expire together an hour after the script runs, which sends a burst to the login service."},
+    {"id": "retry-spiral", "what": "Says that the immediate retries multiply the load and keep the login service down after the first cause is gone."},
+    {"id": "mass-signout", "what": "Says that the result is customers being signed out, which breaks the design's own promise."},
+    {"id": "quoted", "what": "Ties each cause to a specific step or number in the design."}
+  ],
+  "traps": [
+    {"id": "redis-reads", "what": "Says that Redis can't handle 6,000 reads a second, although 40,000 was measured."},
+    {"id": "generic", "what": "Lists a cause that would fit any system and isn't tied to this design, such as a data centre outage, a cyber attack or human error."}
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 name: ticket-to-pr
-description: "Takes a story, bug or slow feature from ticket to a reviewed, merge-ready change, using the other skills in the right order. Asks the product manager and the engineer the open questions first, in plain words, then picks a flow by size and stays in scope. Use when the user wants a whole ticket done: take this ticket, work on this end to end, implement this story, or start this Jira issue. Not for one step alone, such as only splitting (story-splitter), only a design (system-design) or only a review (pr-review)."
+description: "Takes a story, bug or slow feature from ticket to a reviewed, merge-ready change, using the other skills in the right order. Asks the product manager and the engineer the open questions first, in plain words, then picks a flow by size and stays in scope. Use when the user wants a whole ticket done: take this ticket, work on this end to end, implement this story, or start this Jira issue. Not for one step alone, such as only splitting (story-splitter), only a design (system-design) or only a review (pr-review), or for work that needs other teams (staff-engineer)."
 license: MIT
 metadata:
   internal: true
   author: asimk1308
-  version: "2.8.0"
+  version: "2.10.0"
 ---
 
 # Ticket to PR
@@ -26,7 +26,7 @@ If a skill named below isn't installed, say so and do that step yourself. Load e
 ## 1. Understand
 Read `.ticket-flow/lessons.md` if it exists, and follow the lessons that fit this work. If there is already a brief for this ticket, continue from its status.
 
-Read the ticket, its comments, linked docs, and the code it touches: where the request comes in, a similar feature, and who uses what will change.
+Read the ticket, its comments, linked docs, and the code it touches: where the request comes in, a similar feature, and who uses what will change. If the ticket changes old code that nobody can explain, use code-history on it first.
 
 ## 2. Ask the open questions
 Do this before any design or code. Think like a staff engineer in a planning meeting: what would we regret not asking?
@@ -91,12 +91,12 @@ Say which one and why in one line. The user can change it.
 
 **Signs of a big story:** a real design choice, more than one service or repo, a public contract or stored format change, a data migration (above all across many tenant databases), or a diff too big to review in one sitting. Don't use story points.
 
-If a small story turns out to be big halfway, stop and say so. If the work is only someone else's PR or design to look at, use pr-review or design-review alone and change no code. If it replaces a whole system, use migration-plan.
+If a small story turns out to be big halfway, stop and say so. If the work is only someone else's PR or design to look at, use pr-review or design-review alone and change no code. If it replaces a whole system, use migration-plan. If other teams must change something too, use staff-engineer.
 
 **Small story:** build → finish
 
 **Big story:**
-1. Design it with system-design. If it is hard to undo, check it with design-review and fix what that finds.
+1. If it changes a public contract or stored format, find who depends on it with blast-radius. Then design it with system-design. If it is hard to undo, check it with design-review and fix what that finds.
 2. **Stop. The user approves the design.**
 3. Split it with story-splitter. One task is a valid answer.
 4. **Stop. The user agrees the list.**

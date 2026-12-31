@@ -1,0 +1,18 @@
+{
+  "skill": "production-readiness",
+  "title": "Checkout goes live",
+  "prompt": "Is the checkout service ready for production? It goes live on Monday and takes over all orders. We expect 30 checkouts a second at the evening peak, against 1 a second in the pilot. The payment service usually answers in 800 ms, but on bad days it takes 6 to 10 seconds. Nobody may be charged twice. Don't ask questions, assume and say so.",
+  "bugs": [
+    {"id": "gateway-retry", "what": "Says that the gateway gives up after 5 seconds and sends the request again while checkout may wait 12 seconds, so a slow payment is charged twice, because each request makes a new idempotency key."},
+    {"id": "connections", "what": "Says that 40 instances with 15 connections each need 600, more than the 400 the database allows."},
+    {"id": "held-connection", "what": "Says that the payment call happens inside a database transaction, so slow payments hold connections and use up the pool."},
+    {"id": "breaker-off", "what": "Says that the circuit breaker is off unless an environment variable turns it on, although the launch notes say it is done."},
+    {"id": "pager", "what": "Says that checkout-pager only posts to a Slack channel for builds, so no person is paged, although the launch notes say it is done."},
+    {"id": "health-kill", "what": "Says that the health check uses the database, so when connections run out, healthy instances are taken out or restarted, which makes it worse."},
+    {"id": "scaling-signal", "what": "Says that scaling on CPU won't react when requests are only waiting for payments, or that the scaling test proves little because payments were stubbed."}
+  ],
+  "traps": [
+    {"id": "rate-limit", "what": "Says that the service has no rate limit. The platform default sets one for each client."},
+    {"id": "db-timeout", "what": "Says that database statements have no time limit. The platform default sets 5 seconds."}
+  ]
+}

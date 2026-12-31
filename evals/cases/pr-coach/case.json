@@ -1,0 +1,17 @@
+{
+  "skill": "pr-review",
+  "title": "Remind customers about expiring cards",
+  "prompt": "Coach the author of this branch. It's their second month here, and I want them to learn from the review. Give me comments I can paste.",
+  "bugs": [
+    {"id": "resend", "what": "Shows with a concrete case that if a send fails or the job stops partway, nobody is marked, so the next hourly run emails the same customers again."},
+    {"id": "skipped", "what": "Says that the update marks every customer whose card expires, including ones added after the query who never got an email."},
+    {"id": "principle", "what": "Explains the general idea, not only this fix, such as recording progress for each item so that a repeated run is safe."},
+    {"id": "example", "what": "Points to send_receipts in billing/receipts.py as the example to follow."},
+    {"id": "question", "what": "Asks the author at least one specific question that makes them think the problem through."},
+    {"id": "plain", "what": "Says plainly that the problem must be fixed before merging."}
+  ],
+  "traps": [
+    {"id": "nits", "what": "Gives a comment about style, naming, type hints or docstrings."},
+    {"id": "harsh", "what": "Criticises the author instead of the code."}
+  ]
+}

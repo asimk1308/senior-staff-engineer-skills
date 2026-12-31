@@ -1,0 +1,23 @@
+name: checkout
+autoscaling:
+  min: 6
+  max: 40
+  target_cpu: 60
+database:
+  host: orders-db
+  pool_size: 15
+http_client:
+  timeout_ms: 12000
+features:
+  circuit_breaker: "${CIRCUIT_BREAKER:-off}"
+alerts:
+  - name: checkout-errors
+    when: error_rate > 2% for 3m
+    notify: checkout-pager
+  - name: checkout-latency
+    when: p95_ms > 3000 for 5m
+    notify: checkout-pager
+notify:
+  checkout-pager:
+    type: slack
+    channel: "#checkout-builds"

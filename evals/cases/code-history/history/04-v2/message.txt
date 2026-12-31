@@ -1,0 +1,4 @@
+Use the partner's v2 API
+
+v1 is switched off in March. v2 has the same calls, and reads come
+from the main database.

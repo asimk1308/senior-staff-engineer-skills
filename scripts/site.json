@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "home": {
     "title": "Claude Code Skills for Software Engineers: Free, Any Language",
     "h1": "Make your AI coding agent work like a senior engineer",
-    "meta": "Thirteen free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
-    "answer": "Software Engineering Skills is a free, open source set of thirteen agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
+    "meta": "Seventeen free agent skills for software engineers: code review, debugging, system design, refactoring, performance and safe deploys. For Claude Code, Codex and Cursor.",
+    "answer": "Software Engineering Skills is a free, open source set of seventeen agent skills for Claude Code, Codex, Cursor and other AI coding agents. They cover code review, debugging, system design, refactoring, performance, safe deploys and more, in any programming language.",
     "who": [
       "New engineers who want the review a good senior would give.",
       "Developers who build features every day and want fewer surprises.",
@@ -60,6 +60,10 @@
         [
           "Can it follow my team's rules?",
           "Yes. Put them in AGENTS.md, CLAUDE.md or CONTRIBUTING.md. It reads those first, and they win over the skill."
+        ],
+        [
+          "Can it help the author learn?",
+          "Yes. Say \"coach\" and it turns the most useful findings into comments that explain the idea and ask a question. You post them yourself."
         ]
       ],
       "related": [
@@ -142,6 +146,39 @@
         "migration-plan"
       ]
     },
+    "code-history": {
+      "title": "Claude Code Skill to Understand Legacy Code: code-history",
+      "h1": "A Claude Code skill that finds out why old code is there",
+      "meta": "Free legacy code skill for Claude Code, Codex and Cursor. Traces odd code through commits, tickets and incidents before you change it.",
+      "short": "Finds out why old code is there before you change it",
+      "answer": "code-history is a free agent skill that answers one question: why is this code here? It follows version history, tickets and incidents, separates stated reasons from guesses, and says what must stay true before you change or delete it.",
+      "does": [
+        "Follows code back through moves and renames to the change that added it.",
+        "Labels every reason as stated, likely or unknown.",
+        "Checks if the old reason still holds today.",
+        "Names the test that protects the behaviour, or says there is none."
+      ],
+      "say": [
+        "Why is this sleep here?",
+        "Can I delete this flag?",
+        "Who added this check, and why?"
+      ],
+      "faq": [
+        [
+          "What if nobody wrote the reason down?",
+          "It says so and tells you who to ask. It never makes up a reason."
+        ],
+        [
+          "How is it different from git blame?",
+          "Blame shows the last change to a line, which is often only a move or formatting. This skill keeps going until it finds the change that brought in the behaviour."
+        ]
+      ],
+      "related": [
+        "flow-explainer",
+        "blast-radius",
+        "ticket-to-pr"
+      ]
+    },
     "debug-root-cause": {
       "title": "Claude Code Skill for Debugging: debug-root-cause",
       "h1": "A Claude Code skill for debugging",
@@ -218,7 +255,8 @@
         "Looks for what is missing before judging what is there.",
         "Describes a real situation for each problem, not a vague worry.",
         "Flags parts nobody needs, with what they cost to run.",
-        "Writes comments you can paste for a teammate."
+        "Writes comments you can paste for a teammate.",
+        "Runs a pre-mortem that starts from the design's own words."
       ],
       "say": [
         "What's wrong with this design?",
@@ -239,6 +277,39 @@
         "system-design",
         "migration-plan",
         "pr-review"
+      ]
+    },
+    "staff-engineer": {
+      "title": "Claude Code Skill for Staff Engineers: staff-engineer",
+      "h1": "A Claude Code skill for staff engineer work across teams",
+      "meta": "Free staff engineer workflow for Claude Code, Codex and Cursor. Runs changes, launches and migrations that need several teams to agree.",
+      "short": "Runs work that crosses services or teams",
+      "answer": "staff-engineer is a free agent skill for work that is bigger than one ticket or one team. It finds who is affected, asks the open questions, picks the right skills, writes a one page brief and stops for your approval before any code.",
+      "does": [
+        "Finds which teams a change affects and who must agree.",
+        "Picks a flow for a shared change, a launch, a migration, a big design or risky old code.",
+        "Drafts messages to other teams for you to send.",
+        "Stops for your approval before code, tickets or a point of no return."
+      ],
+      "say": [
+        "Lead this change, several teams depend on it",
+        "We launch in March, run it for me",
+        "Own this migration"
+      ],
+      "faq": [
+        [
+          "How is it different from ticket-to-pr?",
+          "ticket-to-pr takes one ticket for one team to a finished change. staff-engineer runs work that needs several teams, and uses ticket-to-pr for each part."
+        ],
+        [
+          "Does it contact other teams?",
+          "No. It writes the message and you send it."
+        ]
+      ],
+      "related": [
+        "ticket-to-pr",
+        "blast-radius",
+        "production-readiness"
       ]
     },
     "ticket-to-pr": {
@@ -273,8 +344,8 @@
         ]
       ],
       "related": [
+        "staff-engineer",
         "story-splitter",
-        "system-design",
         "pr-review"
       ]
     },
@@ -311,6 +382,39 @@
         "merge-check"
       ]
     },
+    "blast-radius": {
+      "title": "Claude Code Skill to Find Breaking Changes: blast-radius",
+      "h1": "A Claude Code skill that finds what your change will break",
+      "meta": "Free breaking change check for Claude Code, Codex and Cursor. Finds who uses an API, event or column across services, and what fails.",
+      "short": "Finds everything a change will break, across services",
+      "answer": "blast-radius is a free agent skill that answers one question: who depends on what I am changing? It searches APIs, events, tables, config and reports, says what breaks and what goes silently wrong, and gives a safe order of changes.",
+      "does": [
+        "Finds readers that never use the field's name, such as mapping files and reports.",
+        "Checks old and new versions against each other, including saved data.",
+        "Separates loud failures from silent wrong values.",
+        "Lists every place it could not search."
+      ],
+      "say": [
+        "What will this rename break?",
+        "Who uses this endpoint?",
+        "Is this event change backward compatible?"
+      ],
+      "faq": [
+        [
+          "How is it different from merge-check?",
+          "blast-radius finds who is affected by a change. merge-check decides if the release is safe, including migrations, rollback and alerts."
+        ],
+        [
+          "Can it see services in other repositories?",
+          "Only the ones your agent can read. It lists the rest, so you know who to ask."
+        ]
+      ],
+      "related": [
+        "merge-check",
+        "pr-review",
+        "migration-plan"
+      ]
+    },
     "merge-check": {
       "title": "Claude Code Skill for Safe Deploys and Migrations: merge-check",
       "h1": "A Claude Code skill to check if a deploy is safe",
@@ -339,8 +443,41 @@
         ]
       ],
       "related": [
+        "blast-radius",
         "pr-review",
-        "migration-plan",
+        "migration-plan"
+      ]
+    },
+    "production-readiness": {
+      "title": "Claude Code Skill for Production Readiness Reviews",
+      "h1": "A Claude Code skill that checks if a service is ready for production",
+      "meta": "Free production readiness review for Claude Code, Codex and Cursor. Checks overload, retries, timeouts, capacity, alerts and recovery.",
+      "short": "Checks if a whole service is ready for launch",
+      "answer": "production-readiness is a free agent skill that reviews a whole service before launch or a big traffic jump. It follows the load through the code, finds the gaps that would cause an outage, and gives a go or no-go.",
+      "does": [
+        "Finds missing time limits and retries that multiply.",
+        "Works out what runs out first at your expected peak.",
+        "Checks that an alert would reach someone before customers complain.",
+        "Checks shared settings before it calls something missing."
+      ],
+      "say": [
+        "Is this service ready for production?",
+        "Will it survive the sale?",
+        "Do a production readiness review"
+      ],
+      "faq": [
+        [
+          "How is it different from merge-check?",
+          "merge-check judges one change on its way to production. production-readiness judges the whole service."
+        ],
+        [
+          "Does it run a load test?",
+          "No. It reads code, config and any results you share, and says what it couldn't check."
+        ]
+      ],
+      "related": [
+        "merge-check",
+        "performance-tuning",
         "incident-postmortem"
       ]
     },

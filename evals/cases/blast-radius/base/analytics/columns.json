@@ -1,0 +1,6 @@
+{
+  "order_id": "id",
+  "customer_id": "customer",
+  "product": "sku",
+  "revenue": "total_cents"
+}

@@ -1,0 +1,8 @@
+routes:
+  - path: /checkout
+    service: checkout
+    timeout_ms: 5000
+    on_timeout: retry_once
+  - path: /health
+    service: checkout
+    timeout_ms: 1000
