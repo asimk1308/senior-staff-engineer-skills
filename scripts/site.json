@@ -110,7 +110,7 @@
       "h1": "A Claude Code skill for understanding an existing codebase",
       "meta": "Free skill for Claude Code, Codex and Cursor. Explains an existing system through its major flows, functional and technical, with every link proven.",
       "short": "Explains how a system works through its major flows",
-      "answer": "flow-explainer is a free agent skill that explains an existing system through its 3 to 7 major flows. It writes one short document for business and engineering readers, and checks both ends of every link between services, queues and tables.",
+      "answer": "flow-explainer is a free agent skill that explains an existing system through its 3 to 7 major flows. It covers one repo or a platform of many, writes functional and technical documentation, and checks both ends of every link between services, queues and tables.",
       "does": [
         "Picks the flows that matter most and leaves out the rest.",
         "Shows what the user gets, which code runs, where data goes and what happens on failure.",
@@ -126,6 +126,10 @@
         [
           "How do I understand a large codebase quickly?",
           "Follow a few real requests from start to finish instead of reading folder by folder. This skill picks those flows and traces them for you."
+        ],
+        [
+          "Can it document a platform with many repositories?",
+          "Yes. It reads the repos it can reach, follows flows across them, and lists the ones it could not open instead of guessing what they do."
         ],
         [
           "Does it draw diagrams?",

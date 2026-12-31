@@ -4,7 +4,7 @@ description: "Takes a story, bug or slow feature from ticket to a reviewed, merg
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.9.0"
+  version: "2.10.0"
 ---
 
 # Ticket to PR

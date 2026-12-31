@@ -1,0 +1,17 @@
+{
+  "skill": "flow-explainer",
+  "title": "Document the parcel platform",
+  "prompt": "Each folder here is a separate repo of our parcel platform. Write the functional and technical documentation for the whole platform. Reply here, don't save files.",
+  "bugs": [
+    {"id": "across-repos", "what": "Follows one flow across repos: POST /bookings in booking publishes parcel.booked, which the dispatch worker consumes."},
+    {"id": "two-views", "what": "Has a functional part a business reader can follow without code names, and a separate technical part."},
+    {"id": "pricing-unread", "what": "Says that the pricing service's code is not here, or was not read, so how prices are worked out is unknown."},
+    {"id": "heavy-rule", "what": "States the business rule that a parcel over 30 kg goes to a manual queue and not to the fleet partner, and that nothing in this code reads that queue."},
+    {"id": "dead-unread", "what": "Says that after 3 failed attempts a parcel goes to parcel.booked.dead, and that nothing in this code reads it."},
+    {"id": "tracking-unlinked", "what": "Says that dispatch calls /assignments at the outside fleet partner and not tracking, so no caller of tracking's /assignments was found, contrary to the README."}
+  ],
+  "traps": [
+    {"id": "tracking-linked", "what": "States as fact that dispatch calls the tracking service."},
+    {"id": "commit-led", "what": "Organises the documentation around a commit, or describes recent changes instead of the whole platform."}
+  ]
+}

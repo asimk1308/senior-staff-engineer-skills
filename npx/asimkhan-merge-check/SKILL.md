@@ -4,7 +4,7 @@ description: "Go or no-go check on whether a change is safe to merge and deploy:
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.9.0"
+  version: "2.10.0"
 ---
 
 # Merge check

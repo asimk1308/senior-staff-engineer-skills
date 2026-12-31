@@ -55,7 +55,7 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 
 | Stage | Skill | What it does | Try saying |
 |---|---|---|---|
-| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Explains how a whole system works through its major flows, with both ends of every link checked | "How does this system work?" |
+| Understand | [flow-explainer](skills/flow-explainer/SKILL.md) | Documents how a whole system works, in one repo or many, for business and engineering readers, with both ends of every link checked | "How does this system work?" |
 | Design | [system-design](skills/system-design/SKILL.md) | Writes a 1 to 2 page system design, RFC or ADR with two real options | "Kafka or polling for this?" |
 | Design | [design-review](skills/design-review/SKILL.md) | Finds what a design is missing, risks or overbuilds | "What's wrong with this design?" |
 | Plan | [migration-plan](skills/migration-plan/SKILL.md) | Plans a big migration in small steps you can undo | "How do we get off this database?" |
@@ -206,6 +206,8 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 **What makes these staff engineer skills?** They cover work that goes beyond one pull request: choosing a design, planning a migration, deciding if a release is safe, and learning from an outage.
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
+
+**Is there a skill that explains a codebase?** Yes, `flow-explainer`. It explains how an existing system works through its major flows: what the business gets, which code runs, where data goes and what happens on failure. Use it when you're new to a codebase or inherit a system.
 
 **Is there a skill that explains a pull request?** Yes, `pr-explainer`. It follows the change through the real code, across services, and explains it twice: in plain words, and in detail for reviewers. It also lists what the description claims but the code doesn't do.
 
