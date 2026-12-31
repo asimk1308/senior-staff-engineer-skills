@@ -1,10 +1,14 @@
 # How Spring PetClinic Microservices works
 
-An example of what `flow-explainer` writes, made by following the skill on [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices). Built from commit `0c39b29` on 2026-12-30, by reading the code. The system was not run. Unlabelled claims are confirmed in the code.
+An example of what `flow-explainer` writes, made by following the skill on [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices). Written by reading the code. The system was not run. Unlabelled claims are confirmed in the code.
 
 Short paths: `gateway` is `spring-petclinic-api-gateway/src/main`, and `customers`, `visits`, `vets` and `genai` are the matching services. Only file names are shown.
 
-## 1. In one minute
+**Scope:** one repo that holds every service. Read partly: see the last lines for what was left out.
+
+# Functional
+
+## In one minute
 Staff of a vet clinic look up pet owners, record visits, and can ask a chat assistant to do some of it. A browser app talks to one gateway, which passes work to four small services.
 
 Know these first:
@@ -12,16 +16,25 @@ Know these first:
 - Everyone who uses the chat shares one conversation memory.
 - The chat's knowledge of vets comes from a file shipped with the service, not from the vets service.
 
-## 2. What people can do
+## What people can do
 I found no login or roles in the code, so these apply to anyone who can reach the gateway.
 
 | Can do | Main rules | Flow |
 |---|---|---|
-| See an owner with pets and visits | Owner id must be 1 or more `OwnerResource.java:68` | 4 |
-| Add a visit to a pet | Description up to 8,192 characters `Visit.java:44` | 5 |
-| Ask the assistant to list owners or vets, or add an owner or pet | Owner needs name, address, city and phone `PetclinicTools.java:76` | 6 |
+| See an owner with pets and visits | Owner id must be 1 or more `OwnerResource.java:68` | Open an owner's page |
+| Add a visit to a pet | Description up to 8,192 characters `Visit.java:44` | Add a visit |
+| Ask the assistant to list owners or vets, or add an owner or pet | Owner needs name, address, city and phone `PetclinicTools.java:76` | Ask the assistant |
 
-## 3. The parts
+## Major flows
+**Open an owner's page.** Staff open an owner and see their details, their pets and each pet's past visits on one page. If visits can't be loaded, the page still opens and looks as if there were none.
+
+**Add a visit.** Staff pick a pet, enter a date and a note, and the visit is saved to its history. When saving is retried after an error, nothing checks for a duplicate.
+
+**Ask the assistant.** A user types a question. The assistant answers, and can add an owner or a pet for them. When it fails, the user gets a polite sentence in place of an answer, and may not notice that something broke.
+
+# Technical
+
+## The parts
 
 ```mermaid
 flowchart LR
@@ -36,8 +49,7 @@ flowchart LR
 
 The gateway also serves the browser app and joins owner and visit data. Each other service owns the data next to it.
 
-## 4. Flow: Open an owner's page
-**In business terms:** staff open an owner and see their details, their pets and each pet's past visits on one page.
+## Flow: Open an owner's page
 
 ```mermaid
 sequenceDiagram
@@ -69,8 +81,7 @@ sequenceDiagram
 
 **Start reading at:** `ApiGatewayController.java:54`
 
-## 5. Flow: Add a visit
-**In business terms:** staff pick a pet, enter a date and a note, and the visit is saved to its history.
+## Flow: Add a visit
 
 ```mermaid
 sequenceDiagram
@@ -98,8 +109,7 @@ sequenceDiagram
 
 **Start reading at:** `VisitResource.java:56`
 
-## 6. Flow: Ask the assistant
-**In business terms:** a user types a question. The assistant answers, and can add an owner or a pet for them.
+## Flow: Ask the assistant
 
 ```mermaid
 sequenceDiagram
@@ -132,7 +142,7 @@ sequenceDiagram
 
 **Start reading at:** `PetclinicChatClient.java:57`
 
-## 7. Links between parts
+## Links between parts
 
 | From | To | How | Sending line | Receiving line | Status |
 |---|---|---|---|---|---|
@@ -146,9 +156,11 @@ sequenceDiagram
 | GenAI | Customers | `POST /owners/{id}/pets` | `AIDataProvider.java:71` | `PetResource.java:59` | Confirmed |
 | GenAI | Vets | `GET /vets` | `VectorStoreController.java:71` | `VetResource.java:44` | **Not reached:** runs only if `vectorstore.json` is missing `VectorStoreController.java:56`, and it ships with the service |
 
-## 8. Not clear from the code
+# Not clear from the code
 - Is the shared chat memory a demo shortcut or a mistake? Ask the GenAI service's owner.
 - How is `vectorstore.json` refreshed when vets change? Ask the same person.
 - The assistant is told it helps with visits `PetclinicChatClient.java:38`, but has no tool for them. Is one planned?
 
 Links: 8 confirmed, 1 not reached. Not read: deployment charts, monitoring, config server, and tests.
+
+Read on 2026-12-30 at commit `0c39b29`.
