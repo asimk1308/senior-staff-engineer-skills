@@ -53,7 +53,6 @@ If traffic, access logs or a list of subscribers can be read, use them. They sho
 During a release, both versions are live, and old messages and rows stay longer still. For each consumer ask:
 - **Old reader, new data:** what does today's consumer do with the new form?
 - **New reader, old data:** after the consumer is updated, can it still read messages in the queue, stored rows and replays?
-- **Undo:** if the change is rolled back, can the old version read what the new one wrote?
 
 Then say how it fails:
 - 🔴 **BREAKS:** an error, lost work or refused requests
@@ -90,4 +89,4 @@ If something was not searched, never write "no other consumers". Write "none fou
 **Report:** "`stock/feed:18` maps `qty` to `available`. After the rename the shop shows every item as sold out, with no error. A customer would notice first."
 **Don't report:** "Other services may be affected by this change." It names no reader, no line and no effect.
 
-For the release itself, use merge-check. If many teams have to move, use migration-plan.
+Rollback, locks, deploy steps and alerts belong to merge-check, so leave them out here. If many teams have to move, use migration-plan.

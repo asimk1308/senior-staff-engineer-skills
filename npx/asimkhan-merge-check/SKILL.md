@@ -33,7 +33,7 @@ Skip any group the change doesn't touch.
 
 **Can old and new run together?** During a rollout both are live.
 - Old code on the new schema, and new code on the old schema.
-- Messages, cache entries and rows written by one and read by the other. Every reader must understand a new form before any writer produces it. If you don't know who the readers are, use asimkhan-blast-radius to find them.
+- Messages, cache entries and rows written by one and read by the other. Every reader must understand a new form before any writer produces it. If you don't know who the readers are, use asimkhan-blast-radius to find them. If it has already run, use its list and don't search again.
 - Renames, new required fields, removed enum values, tighter validation, changed defaults.
 
 **Order**
