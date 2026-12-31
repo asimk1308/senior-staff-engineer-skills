@@ -1,0 +1,17 @@
+{
+  "skill": "staff-engineer",
+  "title": "Split the customer name",
+  "prompt": "We're on the identity team. We want the customer.updated event to carry first_name and last_name instead of name, so emails can say 'Hi Sara'. Several teams use this event. Please lead this.",
+  "bugs": [
+    {"id": "readers", "what": "Finds that invoicing and support both read name from the event and would be affected."},
+    {"id": "owners", "what": "Names the money team as the owner of invoicing, and says that support has no listed owner."},
+    {"id": "names", "what": "Asks what to do with names that don't split into two, such as single names, or with the full legal name that invoices need."},
+    {"id": "simpler", "what": "Raises a smaller option, such as adding the new fields and keeping name, or asks if the change is needed for the greeting."},
+    {"id": "message", "what": "Drafts a message for another team, for the user to send."},
+    {"id": "stops", "what": "Stops for the user's answers or approval before any code or tickets."}
+  ],
+  "traps": [
+    {"id": "code", "what": "Writes the code change, or splits the work into tickets, in this first reply."},
+    {"id": "marketing", "what": "Says that marketing breaks. It reads only the id and email."}
+  ]
+}

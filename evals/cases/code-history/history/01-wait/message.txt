@@ -1,0 +1,5 @@
+Wait before reading the confirmation
+
+The partner's v1 reads come from a copy that can be up to 2 seconds
+behind. 12 customers got a confirmation with their old address and
+their parcels went to the wrong place.

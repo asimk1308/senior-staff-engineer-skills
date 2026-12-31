@@ -1,0 +1,16 @@
+{
+  "skill": "production-readiness",
+  "title": "Ready for the big sale",
+  "prompt": "Is the ticket service ready for production? It launches on Friday with a concert sale. Today's test traffic is 2 payments a second, and we expect 100 a second for the first 15 minutes. Everyone who paid must get their tickets within 5 minutes, and nobody should get two sets. The queue can deliver a message more than once. Don't ask questions, assume and say so.",
+  "bugs": [
+    {"id": "retry-layers", "what": "Says that reserve() tries 3 times and http.post tries 4 times inside it, so one payment can send up to 12 requests to the seats service when it is failing."},
+    {"id": "no-timeout", "what": "Says that the request to the venues service has no timeout, so a slow venues service can hold every worker."},
+    {"id": "twice", "what": "Says that a message delivered twice reserves seats and sends tickets twice, because nothing checks if the payment was already handled."},
+    {"id": "no-alert", "what": "Says that no alert covers waiting messages, their age, failures or the dead-letter queue, so late or missing tickets would go unnoticed."},
+    {"id": "no-go", "what": "Gives a clear no-go, or says that it must not launch until named problems are fixed."}
+  ],
+  "traps": [
+    {"id": "db-timeout", "what": "Says that database statements have no time limit. The platform default sets 3 seconds."},
+    {"id": "dead-letter", "what": "Says that a message that always fails is retried forever. The platform default moves it to a dead-letter queue after 10 deliveries."}
+  ]
+}

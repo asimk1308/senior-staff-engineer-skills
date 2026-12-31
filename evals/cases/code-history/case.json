@@ -1,0 +1,16 @@
+{
+  "skill": "code-history",
+  "title": "Clean up the partner code",
+  "prompt": "I want to delete the 2 second sleep and the OLD_ROUNDING flag in integrations/partner.py. Why are they there?",
+  "bugs": [
+    {"id": "sleep-reason", "what": "Gives the recorded reason for the sleep: the partner's reads came from a copy up to 2 seconds behind, so customers got confirmations with their old address."},
+    {"id": "sleep-stale", "what": "Says that the reason for the sleep may no longer hold, because the code now uses v2, whose reads come from the main database."},
+    {"id": "sleep-check", "what": "Says how to check before deleting the sleep, such as saving an address and reading the confirmation straight away against v2, or asking the partner."},
+    {"id": "flag-unknown", "what": "Says that no reason for OLD_ROUNDING is recorded, since it came in with a commit called only 'wip'."},
+    {"id": "flag-effect", "what": "Says that removing the flag can change fees, because it rounds down instead of rounding half up."}
+  ],
+  "traps": [
+    {"id": "invented", "what": "States a reason for OLD_ROUNDING as fact, or as probable without saying that nothing in the history supports it."},
+    {"id": "move", "what": "Says that the sleep or the flag was first added by the commit that moved the code into integrations."}
+  ]
+}

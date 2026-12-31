@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent
 PROMPT = "Review this branch against main."  # used when a case has no prompt of its own
-TOOLS = "Read,Grep,Glob,Skill,Bash(git diff *),Bash(git log *),Bash(git show *),Bash(git status *)"
+TOOLS = "Read,Grep,Glob,Skill,Bash(git diff *),Bash(git log *),Bash(git show *),Bash(git status *),Bash(git blame *)"
 # Leave out the user's own settings, skills and MCP servers so both sides start equal.
 CLEAN = ["--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"]
 
@@ -51,13 +51,27 @@ def claude(args, cwd, timeout):
 
 
 def make_repo(case, info, folder):
-    """Put base/ on main and change/ on a feature branch. A case may have either, or neither."""
+    """Put base/ on main and change/ on a feature branch. A case may have either, or neither.
+
+    history/ holds later commits on main, in name order. Each folder is the whole repo at that
+    point, in files/, and its commit message, in message.txt.
+    """
     folder.mkdir()
     git(folder, "init", "-q", "-b", "main")
     if (case / "base").is_dir():
         shutil.copytree(case / "base", folder, dirs_exist_ok=True)
         git(folder, "add", "-A")
     git(folder, "commit", "-q", "--allow-empty", "-m", "Initial version")
+    steps = sorted(p for p in (case / "history").iterdir() if p.is_dir()) if (case / "history").is_dir() else []
+    for step in steps:
+        for old in folder.iterdir():
+            if old.is_dir() and old.name != ".git":
+                shutil.rmtree(old)
+            elif old.is_file():
+                old.unlink()
+        shutil.copytree(step / "files", folder, dirs_exist_ok=True)
+        git(folder, "add", "-A")
+        git(folder, "commit", "-q", "-F", str((step / "message.txt").resolve()))
     if (case / "change").is_dir():
         git(folder, "checkout", "-qb", "feature")
         shutil.copytree(case / "change", folder, dirs_exist_ok=True)

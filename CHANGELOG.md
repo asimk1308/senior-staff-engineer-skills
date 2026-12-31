@@ -2,7 +2,13 @@
 
 ## 2.10.0 - 2026-12-31
 - New skill, blast-radius: finds everything that reads what a change touches, across services and stored data, says what breaks or goes silently wrong, and gives a safe order.
-- merge-check and ticket-to-pr point to it when a contract or stored format changes.
+- New skill, code-history: finds why old code is there, separates stated reasons from guesses, and checks if the reason still holds.
+- New skill, production-readiness: a go or no-go for a whole service before launch or a traffic jump.
+- New skill, staff-engineer: runs work that crosses services or teams with the other skills. ticket-to-pr stays the path for one ticket.
+- design-review: a real pre-mortem in place of one line.
+- pr-review: say "coach" for comments that teach the author.
+- merge-check and ticket-to-pr hand over to the new skills instead of repeating them.
+- Tests can now include version history.
 
 ## 2.9.0 - 2026-12-31
 - flow-explainer: covers a platform spread over several repos, and lists which ones it read, read partly or couldn't open.
