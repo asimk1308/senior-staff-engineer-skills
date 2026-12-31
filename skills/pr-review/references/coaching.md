@@ -5,7 +5,7 @@ Turn the review into comments that help the author find the next one alone. Do s
 - **Pick the 1 to 3 findings that teach the most:** ones the author will meet again. List the other 🔴 and 🟠 plainly, so nothing is lost.
 - **Never make them guess about a 🔴.** Say it must be fixed, and why, in the first sentence.
 - **Show, then explain.** Start with the case that breaks, step by step, with real values from the diff.
-- **Point to a good example in this codebase,** with file and line, and check it is really right. If there is none, say so. Don't invent one.
+- **Find a good example in this codebase.** Search outside the diff for code that does the same kind of work, starting in the same folder. Give file and line, and check it is really right. Write "none found" only after you have searched.
 - **One question for each comment,** that makes them use the idea somewhere else in this change. Not a riddle, and not one with an obvious answer.
 - **Keep the fix ready.** Put it in one line under the comment. Hiding answers doesn't reliably help people learn.
 - Talk about the code, not the person. Skip praise that isn't specific, and skip words like "just" and "obviously".

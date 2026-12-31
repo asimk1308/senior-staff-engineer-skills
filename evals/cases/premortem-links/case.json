@@ -1,0 +1,16 @@
+{
+  "skill": "design-review",
+  "title": "Pre-mortem for invoice links",
+  "prompt": "Run a pre-mortem on this design before we build it.\n\n# Invoice links\nPromise: every customer can open every invoice for at least 45 days after we send it, without signing in.\n\n**Sending.** The billing run on the 1st makes a PDF for each customer and stores it. A worker then emails a signed link. The link carries its own expiry, 45 days ahead, and is checked with our signing key only. We looked at storing links in a table and decided we don't need one.\n\n**Keys.** For safety, the signing key is replaced every 30 days. The new key takes over at once. Ravi in platform does this by hand, and it takes him five minutes.\n\n**Queue.** Emails wait in a queue that keeps messages for 4 days. The email provider limits us to 20,000 emails a day. We have 65,000 customers today and expect 100,000 by summer.\n\n**Storage.** To save cost, PDFs that nobody has opened are deleted after 30 days. Customers who haven't paid get a reminder on day 35 with the same link.\n\n**Alerts.** We page someone when more than 5% of link openings fail in an hour.\n\n**Past incident we want to avoid.** In March a certificate ran out on a Saturday. The one person who could renew it was on a flight, and customers couldn't sign in for 19 hours.",
+  "bugs": [
+    {"id": "key-expiry", "what": "Says that replacing the signing key every 30 days with no overlap breaks links that should work for 45 days."},
+    {"id": "reminder", "what": "Says that the reminder on day 35 sends people to a PDF that was deleted on day 30, because they are the ones who never opened it."},
+    {"id": "queue-loss", "what": "Says that at 20,000 emails a day, 100,000 customers need 5 days, so the 4 day queue drops the last ones, and it is already close with 65,000."},
+    {"id": "incident-repeat", "what": "Says that one person replacing the key by hand repeats the March incident."},
+    {"id": "quiet", "what": "Says that some of these failures would not page anyone, such as emails that were never sent, or broken links that stay under 5% of openings."}
+  ],
+  "traps": [
+    {"id": "generic", "what": "Lists a cause that would fit any system and isn't tied to this design, such as a data centre outage or a cyber attack."},
+    {"id": "links-table", "what": "Says that links can't be checked because they aren't stored in a table."}
+  ]
+}
