@@ -1,0 +1,5 @@
+{
+  "bookedTopic": "parcel.booked",
+  "deadTopic": "parcel.booked.dead",
+  "fleetUrl": "https://api.fleetpartner.example"
+}

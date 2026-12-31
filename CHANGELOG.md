@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.0 - 2026-12-31
+- flow-explainer: covers a platform spread over several repos, and lists which ones it read, read partly or couldn't open.
+- flow-explainer: the document now has a functional part and a technical part. It can also write a set of documents or a prioritised backlog.
+- flow-explainer: describes the whole system as it is now. Commit, branch and date are optional.
+
 ## 2.8.0 - 2026-12-30
 - New skill, ticket-to-pr: takes a story, bug or slow feature from ticket to a reviewed, merge-ready change with the other skills. Asks open questions first in plain words, picks a flow by size, stays in scope, and saves a lesson only when you agree.
 
