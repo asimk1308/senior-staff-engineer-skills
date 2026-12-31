@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.0 - 2026-12-31
+- New skill, blast-radius: finds everything that reads what a change touches, across services and stored data, says what breaks or goes silently wrong, and gives a safe order.
+- merge-check and ticket-to-pr point to it when a contract or stored format changes.
+
 ## 2.8.0 - 2026-12-30
 - New skill, ticket-to-pr: takes a story, bug or slow feature from ticket to a reviewed, merge-ready change with the other skills. Asks open questions first in plain words, picks a flow by size, stays in scope, and saves a lesson only when you agree.
 

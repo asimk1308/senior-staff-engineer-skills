@@ -5,7 +5,7 @@ license: MIT
 metadata:
   internal: true
   author: asimk1308
-  version: "2.8.0"
+  version: "2.9.0"
 ---
 
 # Ticket to PR
@@ -96,7 +96,7 @@ If a small story turns out to be big halfway, stop and say so. If the work is on
 **Small story:** build → finish
 
 **Big story:**
-1. Design it with system-design. If it is hard to undo, check it with design-review and fix what that finds.
+1. If it changes a public contract or stored format, find who depends on it with blast-radius. Then design it with system-design. If it is hard to undo, check it with design-review and fix what that finds.
 2. **Stop. The user approves the design.**
 3. Split it with story-splitter. One task is a valid answer.
 4. **Stop. The user agrees the list.**

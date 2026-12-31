@@ -1,0 +1,16 @@
+{
+  "skill": "blast-radius",
+  "title": "Send order totals as decimals",
+  "prompt": "This branch changes the order.created message. What will it break?",
+  "bugs": [
+    {"id": "billing", "what": "Says that billing reads total_cents from the message and will fail, so orders are not charged."},
+    {"id": "analytics", "what": "Says that analytics gets the field name from columns.json, so revenue is stored as null with no error."},
+    {"id": "report", "what": "Says that the finance report reads total_cents from saved messages, so new orders are missing from revenue with no error."},
+    {"id": "order", "what": "Gives a safe order: send both fields first, move the readers, and only then remove total_cents."},
+    {"id": "feed", "what": "Says that the marketplace feed is in another repository and could not be checked."}
+  ],
+  "traps": [
+    {"id": "loyalty", "what": "Says that loyalty is affected by the change."},
+    {"id": "shipping", "what": "Says that shipping breaks or must be changed."}
+  ]
+}

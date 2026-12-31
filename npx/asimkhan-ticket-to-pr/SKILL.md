@@ -4,7 +4,7 @@ description: "Takes a story, bug or slow feature from ticket to a reviewed, merg
 license: MIT
 metadata:
   author: asimk1308
-  version: "2.8.0"
+  version: "2.9.0"
 ---
 
 # Ticket to PR
@@ -95,7 +95,7 @@ If a small story turns out to be big halfway, stop and say so. If the work is on
 **Small story:** build → finish
 
 **Big story:**
-1. Design it with asimkhan-system-design. If it is hard to undo, check it with asimkhan-design-review and fix what that finds.
+1. If it changes a public contract or stored format, find who depends on it with asimkhan-blast-radius. Then design it with asimkhan-system-design. If it is hard to undo, check it with asimkhan-design-review and fix what that finds.
 2. **Stop. The user approves the design.**
 3. Split it with asimkhan-story-splitter. One task is a valid answer.
 4. **Stop. The user agrees the list.**

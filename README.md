@@ -1,6 +1,6 @@
 # Software Engineering Skills for Claude Code, Codex and Cursor
 
-**Make your AI coding agent work like a senior engineer.** Thirteen free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
+**Make your AI coding agent work like a senior engineer.** Fourteen free agent skills for every software engineer, from your first job to staff and principal, by Asim Khan. They work in any programming language, with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding agents that read `SKILL.md`.
 
 [![Validate skills](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/asimk1308/senior-staff-engineer-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -64,6 +64,7 @@ The right skill loads by itself. The [website](https://asimk1308.github.io/senio
 | Build | [simplify-code](skills/simplify-code/SKILL.md) | Removes duplication and needless complexity, same behaviour | "Clean up what we just wrote" |
 | Review | [pr-explainer](skills/pr-explainer/SKILL.md) | Explains a PR or feature end to end, once in plain words and once for reviewers | "Explain this PR to me and my product manager" |
 | Review | [pr-review](skills/pr-review/SKILL.md) | Reviews a pull request for real bugs, with file, line, proof and fix | "Review this PR" |
+| Ship | [blast-radius](skills/blast-radius/SKILL.md) | Finds every consumer a change affects, across services, and gives a safe order | "What will this rename break?" |
 | Ship | [merge-check](skills/merge-check/SKILL.md) | Go or no-go on migrations, rollback, config and security exposure | "Is this safe to deploy?" |
 | Run | [debug-root-cause](skills/debug-root-cause/SKILL.md) | Reproduces a bug, proves the cause, then fixes it | "Why does this fail only in prod?" |
 | Run | [performance-tuning](skills/performance-tuning/SKILL.md) | Finds the bottleneck and proves the smallest fix | "Why is this endpoint slow?" |
@@ -95,7 +96,7 @@ To see a full `flow-explainer` document, read the [Spring PetClinic example](exa
 /plugin install asimkhan@asimk1308-skills
 ```
 
-Restart Claude Code, then type `/asimkhan` to see all thirteen.
+Restart Claude Code, then type `/asimkhan` to see all fourteen.
 
 ### GitHub Copilot plugin
 
@@ -168,7 +169,9 @@ flowchart LR
   F --> G[pr-review]
   F --> M[pr-explainer]
   M --> G
+  G --> O[blast-radius]
   G --> H[merge-check]
+  O --> H
   H --> I[Running in production]
   I --> J[debug-root-cause]
   I --> K[performance-tuning]
@@ -208,7 +211,9 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a skill that does a whole ticket?** Yes, `ticket-to-pr`. It asks the open questions first, in words a product manager can answer, then designs, splits, builds, simplifies and reviews as the size needs. It never commits, pushes or opens a pull request unless you ask.
 
-**Can I use them for code review only?** Yes. The plugin installs all thirteen, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
+**Is there a skill that finds breaking changes?** Yes, `blast-radius`. It finds what reads the field, endpoint, event or column you are changing, says what fails and what goes silently wrong, and lists the places it couldn't search.
+
+**Can I use them for code review only?** Yes. The plugin installs all fourteen, and you only use the ones you need. To install one skill, run `npx skills add asimk1308/senior-staff-engineer-skills --skill asimkhan-pr-review`.
 
 **Which languages does it support?** Any language your agent can read. The skills hold no list of supported languages. They describe what goes wrong, such as lost errors, races and leaked connections, and the agent checks how that happens in your stack and version.
 
