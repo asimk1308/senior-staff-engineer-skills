@@ -204,6 +204,8 @@ Each one also works alone. They hand over to each other, so `pr-review` leaves r
 
 **Is there a Claude skill for system design?** Yes, `system-design`. It asks about scale and constraints, compares two options that would both work, and writes a short design doc. Use `design-review` to challenge one you already have.
 
+**Is there a skill that explains a codebase?** Yes, `flow-explainer`. It explains how an existing system works through its major flows: what the business gets, which code runs, where data goes and what happens on failure. Use it when you're new to a codebase or inherit a system.
+
 **Is there a skill that explains a pull request?** Yes, `pr-explainer`. It follows the change through the real code, across services, and explains it twice: in plain words, and in detail for reviewers. It also lists what the description claims but the code doesn't do.
 
 **Is there a skill that does a whole ticket?** Yes, `ticket-to-pr`. It asks the open questions first, in words a product manager can answer, then designs, splits, builds, simplifies and reviews as the size needs. It never commits, pushes or opens a pull request unless you ask.
